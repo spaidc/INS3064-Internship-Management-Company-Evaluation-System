@@ -1,5 +1,6 @@
 # PROJECT TOPICS – MULTIMEDIA DESIGN AND WEB DEVELOPMENT
-## International School – ISchool – Vietnam National University, Hanoi (2026)
+
+## International School – VNUIS – Vietnam National University, Hanoi (2026)
 
 ---
 
@@ -8,7 +9,7 @@
 ### Group Size & Project Scope
 
 | Criteria | Minimum Requirement |
-|---|---|
+| --- | --- |
 | **Team size** | Maximum **3 members per group** |
 | **Tables per member** | At least **3 database tables** per member |
 | **CRUD functions** | Each table must have full Create – Read – Update – Delete |
@@ -32,7 +33,7 @@
 ### Grading Scale & Bonus Points
 
 | Level | Technical Description | Base Score |
-|---|---|---|
+| --- | --- | --- |
 | **Basic** | Plain PHP, no framework, manual MVC, basic HTML/CSS/JS | Eligible |
 | **Intermediate** | Clear **MVC** pattern (separated Model/View/Controller), uses PDO/MySQLi | +5–10% |
 | **Good** | **Singleton Pattern** for DB connection, **Factory/Repository Pattern** for Models | +10–15% |
@@ -53,7 +54,7 @@
 **Suggested Database Tables (≥ 9):**
 
 | Table | Description | Assigned To |
-|---|---|---|
+| --- | --- | --- |
 | `users` | System accounts | Member 1 |
 | `companies` | Partner company list | Member 1 |
 | `internship_positions` | Internship positions at companies | Member 1 |
@@ -69,7 +70,7 @@
 ## BONUS POINTS SUMMARY BY TECHNICAL IMPLEMENTATION
 
 | Advanced Feature | Bonus | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Clear MVC architecture | +5–10% | Separate Model/View/Controller folders |
 | Singleton Pattern (DB Connection) | +5% | Only one DB connection instance |
 | Repository/DAO Pattern | +5–10% | Separate DB query logic from Controller |

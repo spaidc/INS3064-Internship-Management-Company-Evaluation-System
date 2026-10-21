@@ -1,5 +1,6 @@
 # DANH SÁCH ĐỀ TÀI GỢI Ý – MULTIMEDIA DESIGN AND WEB DEVELOPMENT
-## Trường Quốc tế – ISchool – Đại học Quốc gia Hà Nội (2026)
+
+## Trường Quốc tế – VNUIS – Đại học Quốc gia Hà Nội (2026)
 
 ---
 
@@ -8,7 +9,7 @@
 ### Quy định nhóm & quy mô đề tài
 
 | Tiêu chí | Yêu cầu tối thiểu |
-|---|---|
+| --- | --- |
 | **Số lượng thành viên** | Tối đa **03 người/nhóm** |
 | **Số bảng mỗi người** | Tối thiểu **03 bảng** do mỗi thành viên phụ trách |
 | **Chức năng CRUD** | Mỗi bảng phải có đầy đủ Create – Read – Update – Delete |
@@ -32,13 +33,12 @@
 ### Thang điểm & điểm cộng
 
 | Mức độ | Mô tả kỹ thuật | Điểm cơ sở |
-|---|---|---|
+| --- | --- | --- |
 | **Cơ bản** | PHP thuần, không dùng framework, MVC thủ công, HTML/CSS/JS cơ bản | Đủ điều kiện |
 | **Trung bình** | Áp dụng mô hình **MVC** rõ ràng (tách Model/View/Controller), dùng PDO/MySQLi | +5–10% |
 | **Khá** | Dùng **Singleton Pattern** cho kết nối DB, **Factory/Repository Pattern** cho Model | +10–15% |
 | **Tốt** | Tích hợp **AJAX** cho thao tác CRUD không reload trang, cải thiện UX rõ rệt | +15–20% |
 | **Xuất sắc** | Kết hợp nhiều pattern (MVC + Singleton + Observer/Strategy), REST API nội bộ, frontend dùng fetch/axios gọi API | +20–30% |
-
 
 ### TOPIC: 9. Hệ thống Quản lý Thực tập & Đánh giá Doanh nghiệp (Internship Manager)
 
@@ -52,7 +52,7 @@
 **Gợi ý bảng CSDL (≥ 9 bảng):**
 
 | Bảng | Mô tả | Người phụ trách |
-|---|---|---|
+| --- | --- | --- |
 | `users` | Tài khoản hệ thống | Thành viên 1 |
 | `companies` | Danh sách doanh nghiệp đối tác | Thành viên 1 |
 | `internship_positions` | Vị trí thực tập tại doanh nghiệp | Thành viên 1 |
@@ -68,7 +68,7 @@
 ## BẢNG TÓM TẮT ĐIỂM THƯỞNG THEO MÔ HÌNH KỸ THUẬT
 
 | Tính năng nâng cao | Điểm cộng | Ghi chú |
-|---|---|---|
+| --- | --- | --- |
 | Mô hình MVC rõ ràng | +5–10% | Tách thư mục Model/View/Controller |
 | Singleton Pattern (DB Connection) | +5% | Chỉ tạo 1 instance kết nối DB |
 | Repository/DAO Pattern | +5–10% | Tách logic truy vấn DB khỏi Controller |
