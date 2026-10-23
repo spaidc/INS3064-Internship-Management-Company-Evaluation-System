@@ -7,18 +7,18 @@
 The spec says **what** to build. This plan says **who builds what, in which order, and how we know it is finished**. If the two disagree, the spec wins.
 
 | Role in this plan | Name | Module | Backup |
-|---|---|---|---|
-| **M1** | ____________ | Accounts, master data, proposals, system core | M2 |
-| **M2** | ____________ | Matching, applications, assignments, schema | M1 |
-| **M3** | ____________ | Journals, compliance, notifications | M4 |
-| **M4** | ____________ | Semesters, evaluation, grades, reports, UI kit | M3 |
+| --- | --- | --- | --- |
+| **M1** | Tú | Accounts, master data, proposals, system core | M2 |
+| **M2** | Tâm | Matching, applications, assignments, schema | M1 |
+| **M3** | Thịnh | Journals, compliance, notifications | M4 |
+| **M4** | Kiên | Semesters, evaluation, grades, reports, UI kit | M3 |
 
 ---
 
 ## 1. Timeline
 
 | Phase | Dates | Goal | Gate: we move on only when this is true |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **0. Kick-off** | Tue 22 – Wed 23 Dec | Everyone can run the project; shared contracts agreed | **G0:** `schema.sql` imports on all 4 machines |
 | **1. Foundation** | Thu 24 – Mon 28 Dec | Core, login, UI kit, seed data, one complete example | **G1:** all 4 roles can log in, and program CRUD works without a page reload |
 | **2. Modules** | Tue 29 Dec – Sun 3 Jan | Each member builds CRUD on their own tables | **G2:** a student applies and Admin approves, live. Journals and score forms work on seed data |
@@ -38,7 +38,7 @@ Three meetings are fixed: G0 (contracts), G2 (first integration) and G3 (full fl
 I tested these on this project's XAMPP (PHP 8.2.12, MariaDB 10.4.32). Every machine probably has them. All are fixed once, in Phase 0 or 1.
 
 | Trap | What happens | Fix | Owner |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **MariaDB is not in strict mode** | Status `'WRONG'` is saved as blank and score `'abc'` as `0.00`, with no error | `Database` runs `SET SESSION sql_mode = 'STRICT_ALL_TABLES,...'` on connect. Same line at the top of `schema.sql` and `seed.sql` | M1, M2 |
 | **PHP clock is set to Berlin** | PHP is 6 hours behind the database, so deadlines are wrong | `date_default_timezone_set('Asia/Ho_Chi_Minh')` and `SET time_zone = '+07:00'` | M1 |
 | **PDO cannot nest transactions** | Approving a proposal (BR-15) calls `ApplicationService` inside a transaction, and PHP throws an error | `Database::transaction()` joins a transaction that is already open | M1 |
@@ -60,7 +60,7 @@ These let four people work at the same time. Agree on them at G0. Each provider 
 ### 3.1. Shared code
 
 | Provider | Contract | Used by | For |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | M1 | `Database::transaction(callable)`: joins an open transaction; the outermost call retries once on error 1213 | All | Spec 5.4 |
 | M1 | `Clock::now()`: the only source of "now". Can be set to a fixed date in `.env` on local machines | All | Testing deadlines |
 | M1 | `Auth::user()`, `Policy::authorize()`, `Response::ok()` and `Response::error()` | All | BR-12, spec 8.4 |
@@ -80,7 +80,7 @@ These let four people work at the same time. Agree on them at G0. Each provider 
 ### 3.2. Events
 
 | Event | Raised by | Notifies |
-|---|---|---|
+| --- | --- | --- |
 | `ApplicationApproved`, `ApplicationRejected` | M2 | Student |
 | `PositionFilled` | M2 | Students still pending on that position or company |
 | `AssignmentCreated`, `AssignmentChanged` | M2 | Student, lecturer, company supervisor |
@@ -93,7 +93,7 @@ These let four people work at the same time. Agree on them at G0. Each provider 
 Reminders from the daily check are not events. They use `dedupe_key`:
 
 | Reminder | Key |
-|---|---|
+| --- | --- |
 | Journal due | `journal_due:{assignment}:{week}` |
 | Missing journals | `risk_missing:{assignment}:{count}` |
 | No recent update | `risk_stale:{assignment}:{last submission date}` |
@@ -105,7 +105,7 @@ Reminders from the daily check are not events. They use `dedupe_key`:
 ## 4. Module ownership
 
 | | M1 | M2 | M3 | M4 |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **Tables** | `users`, `academic_programs`, `student_profiles`, `companies`, `company_proposals` | `internship_positions`, `position_programs`, `company_semester_quotas`, `internship_applications`, `internship_assignments` | `internship_milestones`, `weekly_journals`, `journal_feedback`, `notifications` | `semesters`, `company_evaluations`, `lecturer_evaluations`, `final_grades` |
 | **Requirements** | FR-01, 02, 03, 05, 10, 27, 28, 30 | FR-06, 07, 08, 09, 11, 12, 13, 29, 32, 33, 36 | FR-14, 15, 16, 17, 18, 19, 35, 37 | FR-04, 20, 21, 22, 23, 24, 25, 26, 31, 34 |
 | **Rules** | BR-12, 15, 20, 22, 25 | BR-01, 02, 03, 04, 05, 13, 14, 19, 21, 24, 26 | BR-06, 07, 18, 23 | BR-08, 09, 10, 11, 16, 17 |
@@ -143,20 +143,24 @@ Tick tasks off here as they are merged to `main`.
 ### Phase 1 — Foundation (24–28 Dec)
 
 **M1 — Core**
+
 - [ ] **1.1** Router, request/response, JSON format, error log, `Database` Singleton, `Clock`, CSRF, validator.
 - [ ] **1.2** Login, logout, change password. Three-layer permission check. Locked accounts are refused on **every** request, and a new account can only open the change-password page.
 - [ ] **1.3** `academic_programs` CRUD, complete from database to screen. **This is the example everyone copies.** *Needs 1.5 and 1.8; finish by Sun 27 Dec.*
 
 **M2 — Database**
+
 - [ ] **1.4** Constraint and lock tests on the real schema, in `tests/`. Include the proposal lock order, which spec 5.4 says is not tested yet.
 
 **M4 — UI kit**
+
 - [ ] **1.5** Layout, menu for each role, CSS variables, status badges, responsive sidebar.
 - [ ] **1.6** The other 3 wireframes: application detail, journal timeline, grade board.
 - [ ] **1.7** `FormHelper`: shows API errors next to each field, blocks double clicks.
 - [ ] **1.8** `api.js` (CSRF, errors, return to login on 401) and `DataTable` (search, filter, paging, and loading, empty and error states).
 
 **M3 — Events and data**
+
 - [ ] **1.9** `EventDispatcher`, `NotificationListener`, notifications API, bell icon.
 - [ ] **1.10** `JournalCalendar` with unit tests, including a short last week and a one-day internship.
 - [ ] **1.11** `seed.sql` with semesters A, B and C (spec 12.1), plus `bin/reset-demo.php` to rebuild everything with one command. Everyone sends M3 the cases they need.
@@ -166,22 +170,26 @@ Tick tasks off here as they are merged to `main`.
 ### Phase 2 — Modules (29 Dec – 3 Jan)
 
 **M1**
+
 - [ ] **2.1** Users and student profiles (BR-20): the account and profile are created together. First password and reset as in section 9, gap 1.
 - [ ] **2.2** Companies (BR-22), including the warning for a duplicate name.
 - [ ] **2.3** Proposals: send, add information, withdraw, reject, request information (BR-25).
 
 **M2**
+
 - [ ] **2.4** Positions with accepted programs (BR-13), search and filters.
 - [ ] **2.5** Company quotas: the limit cannot go below the number already approved.
 - [ ] **2.6** Submit, withdraw, and register for a student (BR-01, 02, 04, 13, 14, 24). Each refusal gives its own reason.
 - [ ] **2.7** Approve and reject with row locks in the order from spec 5.4 (BR-03), plus `PositionFilled`.
 
 **M3** (on seed data)
+
 - [ ] **2.8** Objectives and milestones.
 - [ ] **2.9** Journal timeline, draft, submit (BR-06, 07, 23).
 - [ ] **2.10** Lecturer review and feedback history.
 
 **M4** (on seed data)
+
 - [ ] **2.11** Semesters: dates, weights, limits (BR-11).
 - [ ] **2.12** Company and lecturer score forms: draft, submit, reopen (BR-08, 09).
 - [ ] **2.13** Dashboard frame for each role.
@@ -191,20 +199,24 @@ Tick tasks off here as they are merged to `main`.
 ### Phase 3 — Connection (4–8 Jan)
 
 **M1**
+
 - [ ] **3.1** Approve a proposal in one transaction (BR-15). *Needs 2.6 and 2.7.*
 - [ ] **3.2** Permission check of the **whole** API: for every endpoint, try the wrong role and another person's ID (BR-12).
 
 **M2**
+
 - [ ] **3.3** Student proposes a lecturer (FR-36, BR-26).
 - [ ] **3.4** Assignments: create, change, cancel, mark incomplete, reopen (BR-05, 19, 21, 26). **Merge by Tue 5 Jan**, because M3 and M4 need it.
 - [ ] **3.5** Two approvals at the same time, through the real API (tests 4 and 31).
 
 **M3**
+
 - [ ] **3.6** Three `RiskRule` classes, `ComplianceService`, `bin/compliance.php`, background run after login (BR-18).
 - [ ] **3.7** At-risk list with the reason for each student (FR-18).
 - [ ] **3.8** Score reminders for evaluators, and overdue alerts for Admin (FR-37).
 
 **M4**
+
 - [ ] **3.9** Calculate, adjust and publish grades (BR-10, 16, 17).
 - [ ] **3.10** Student result page and Admin grade board.
 - [ ] **3.11** Dashboard numbers (FR-25).
@@ -242,16 +254,19 @@ Tick tasks off here as they are merged to `main`.
 ## 6. Working rules
 
 **Git**
+
 - One branch per task, for example `m2/2.6-submit-application`. Merge into `main` through a pull request reviewed by one other member.
 - Merge at least every two days. `main` must always run.
 - Everyone commits from their own account, so individual work is visible.
 - Never commit `.env`, `vendor/` or passwords. If the lecturer needs a ZIP file, add `vendor/` to the ZIP only.
 
 **Changing a contract**
+
 - Only M2 edits `schema.sql`. Ask in the group chat, get a yes from everyone affected, then everyone runs `bin/reset-demo.php`.
 - Only the owner edits a table's repository. Others ask for a method.
 
 **A task is finished when**
+
 1. It works through the API and the screen, without a page reload.
 2. Input is checked in JavaScript **and** PHP.
 3. Its route states which roles may use it, and record ownership is checked.
@@ -266,7 +281,7 @@ Tick tasks off here as they are merged to `main`.
 ## 7. Where the marks come from
 
 | Exam item | Bonus | Built in | Owner | What to show |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | MVC | +5–10% | 0.4, 1.3 | M1 | Folder structure, one request from start to end |
 | Singleton | +5% | 1.1 | M1 | `Database::getInstance()` |
 | Repository | +5–10% | 1.3 onwards | All | No SQL in any controller |
@@ -280,6 +295,7 @@ Tick tasks off here as they are merged to `main`.
 | Strategy | Top level | 3.6, 4.1 | M3, M4 | Risk rules, exporters |
 
 **Questions to practise**
+
 - Why do two approvals at the same time not go over quota? (M2)
 - Is `final_grades` really in 3NF? (M4, spec 6.1)
 - Why are there no rubric tables? (M4, spec 6.3)
@@ -292,7 +308,7 @@ Tick tasks off here as they are merged to `main`.
 ## 8. Risks
 
 | Risk | Early sign | Response |
-|---|---|---|
+| --- | --- | --- |
 | M2 falls behind and blocks M3 and M4 | 2.7 not merged by 3 Jan | M1 takes 2.5. M3 and M4 continue on seed data |
 | Modules do not fit together | A branch more than 2 days old | Stubs by 26 Dec; meetings at G2 and G3 |
 | The date moves earlier, or files are due before the presentation | The lecturer's answer to 0.2 | After G3 (8 Jan) there is always a version we can present |
@@ -311,7 +327,7 @@ If nobody objects by G0, we use the default.
 **Already open in the spec (section 13)**
 
 | Question | Default |
-|---|---|
+| --- | --- |
 | Compliance limits in spec 5.2 | Keep the suggested values |
 | Must the proposed lecturer agree first? Is there a maximum number of students each? | No to both; Admin decides |
 | Interface language | Vietnamese, with code and database names in English |
@@ -319,7 +335,7 @@ If nobody objects by G0, we use the default.
 **Gaps found while planning.** The spec does not cover these. If the group agrees, add them to it.
 
 | # | Gap | Default | Owner |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | How a new user gets their first password, and what happens if they forget it | The system creates a temporary password and shows it to Admin once. Admin can reset it the same way | M1 |
 | 2 | Assignment dates have no limits. A start date after the end date gives zero weeks, so the journal rate divides by zero. Shortening an internship can push the rate above 100% | Start must be on or before the end date. The end date cannot move before the start of the last week that has a journal | M2 |
 | 3 | Nobody is told when an assignment is cancelled or marked incomplete | Notify the student, lecturer and company supervisor | M2 |
