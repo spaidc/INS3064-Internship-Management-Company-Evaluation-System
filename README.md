@@ -35,5 +35,6 @@ Run the tests with `composer test`.
 | `public/` | The only folder the browser can open |
 | `config/` | Settings, read from `config/.env` |
 | `database/` | Schema and demo data |
+| `directives/` | Spec, plan, task status and exam files |
 | `tests/`, `docs/` | PHPUnit tests; ERD, wireframes and test results |
 | `storage/` | Logs and exported files, not in Git |

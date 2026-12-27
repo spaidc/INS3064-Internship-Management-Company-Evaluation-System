@@ -7,10 +7,10 @@ You work for **one member**. Read this file before every session. The lecturer e
 
 | File | Use it for |
 | --- | --- |
-| `Expanded_Internship_Management_Project_Spec.md` | **What** to build: business rules (BR), requirements (FR), tables, statuses, API, tests |
-| `MASTER_IMPLEMENTATION_PLAN.md` | **Who** builds what and **when**: tasks (section 5), contracts between modules (section 3), decisions (section 9) |
-| `TASK_STATUS.md` | **Progress**: what is done, in progress or blocked |
-| `SPEC_AUDIT.md` | History only. Do not build from it |
+| `directives/Expanded_Internship_Management_Project_Spec.md` | **What** to build: business rules (BR), requirements (FR), tables, statuses, API, tests |
+| `directives/MASTER_IMPLEMENTATION_PLAN.md` | **Who** builds what and **when**: tasks (section 5), contracts between modules (section 3), decisions (section 9) |
+| `directives/TASK_STATUS.md` | **Progress**: what is done, in progress or blocked |
+| `directives/SPEC_AUDIT.md` | History only. Do not build from it |
 
 If they disagree: decisions in plan section 9, then the spec, then the rest of the plan. Tell the member about any other conflict you find; do not choose silently.
 

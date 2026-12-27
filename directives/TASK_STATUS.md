@@ -22,7 +22,7 @@ Progress of every task in section 5 of `MASTER_IMPLEMENTATION_PLAN.md`. The plan
 
 ```text
 git fetch origin
-git show origin/m2-tam:TASK_STATUS.md
+git show origin/m2-tam:directives/TASK_STATUS.md
 ```
 
 ---
