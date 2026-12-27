@@ -15,6 +15,12 @@ use RuntimeException;
 /** Checks that a machine is installed correctly. */
 final class SetupTest extends TestCase
 {
+    /** The tests below replace the settings, so load the real ones again. */
+    protected function tearDown(): void
+    {
+        require dirname(__DIR__) . '/app/bootstrap.php';
+    }
+
     public function testLibrariesWork(): void
     {
         $pdf = new Dompdf();
