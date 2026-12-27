@@ -1,0 +1,12 @@
+/vendor/
+.env
+/storage/**
+!/storage/**/
+!/storage/**/.gitkeep
+/.phpunit.cache/
+.phpunit.result.cache
+/.claude/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

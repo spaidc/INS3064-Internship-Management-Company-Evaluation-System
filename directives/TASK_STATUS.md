@@ -22,7 +22,7 @@ Progress of every task in section 5 of `MASTER_IMPLEMENTATION_PLAN.md`. The plan
 
 ```text
 git fetch origin
-git show origin/m2-tam:TASK_STATUS.md
+git show origin/m2-tam:directives/TASK_STATUS.md
 ```
 
 ---
@@ -44,8 +44,8 @@ git show origin/m2-tam:TASK_STATUS.md
 
 | ID | Task | Due | PR | Status | Done on | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| M1-01 | Project skeleton, Composer, install steps | Sun 27 Dec | PR | `TODO` | | |
-| M1-02 | Database, Clock, stubs | Mon 28 Dec | PR | `TODO` | | |
+| M1-01 | Project skeleton, Composer, install steps | Sun 27 Dec | PR | `DONE` | Sun 27 Dec | Lecturer questions sent |
+| M1-02 | Database, Clock, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | `Auth::user` and `withdrawOpen` are stubs |
 | M1-03 | Router, response, CSRF, validator | Tue 29 Dec | PR | `TODO` | | |
 | M1-04 | Login, change password, permission check | Wed 30 Dec | PR | `TODO` | | |
 | M1-05 | Program CRUD (the example) | Thu 31 Dec | PR | `TODO` | | |
