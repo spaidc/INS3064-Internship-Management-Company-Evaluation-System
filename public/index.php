@@ -10,9 +10,8 @@ $problem = null;
 if (!is_file($root . '/vendor/autoload.php')) {
     $problem = 'Chưa cài thư viện. Hãy chạy "composer install" trong thư mục dự án.';
 } else {
-    require $root . '/vendor/autoload.php';
     try {
-        App\Core\Env::load($root . '/config/.env');
+        require $root . '/app/bootstrap.php';
     } catch (RuntimeException) {
         $problem = 'Thiếu file config/.env. Hãy sao chép từ config/.env.example.';
     }

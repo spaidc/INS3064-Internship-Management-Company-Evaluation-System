@@ -24,7 +24,7 @@ You need XAMPP with **PHP 8.2** and MariaDB 10.4, Git, and [Composer](https://ge
 
 Use Apache, not `php -S`: the built-in server handles one request at a time and hides quota race problems.
 
-Run the tests with `composer test`.
+Run the tests with `composer test`. MySQL must be running and `config\.env` filled in.
 
 ## Structure
 
