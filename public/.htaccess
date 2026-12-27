@@ -1,0 +1,6 @@
+# Real files (css, js, images) are served directly; everything else goes to index.php.
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
