@@ -92,7 +92,7 @@ git show origin/m2-tam:TASK_STATUS.md
 
 | ID | Task | Due | PR | Status | Done on | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| M3-01 | Notification wording | Sun 27 Dec | | `TODO` | | |
+| M3-01 | Notification wording | Sun 27 Dec | | `DONE` | Sun 27 Dec | `docs/notifications.md` |
 | M3-02 | Stubs and event classes | Mon 28 Dec | PR | `TODO` | | |
 | M3-03 | Seed part 1, reset-demo script | Tue 29 Dec | PR | `TODO` | | |
 | M3-04 | JournalCalendar with unit tests | Wed 30 Dec | | `TODO` | | |
