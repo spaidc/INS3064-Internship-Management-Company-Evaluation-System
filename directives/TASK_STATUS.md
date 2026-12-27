@@ -69,7 +69,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | ID | Task | Due | PR | Status | Done on | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | M2-01 | schema.sql: 18 tables, 32 foreign keys | Sun 27 Dec | | `DONE` | Sun 27 Dec | |
-| M2-02 | CHECK, UNIQUE, indexes, stubs | Mon 28 Dec | PR | `TODO` | | |
+| M2-02 | CHECK, UNIQUE, indexes, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | |
 | M2-03 | Constraint and lock tests | Tue 29 Dec | | `TODO` | | |
 | M2-04 | Positions API | Wed 30 Dec | | `TODO` | | |
 | M2-05 | Position screens | Thu 31 Dec | | `TODO` | | |
