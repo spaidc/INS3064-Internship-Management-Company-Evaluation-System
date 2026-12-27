@@ -288,3 +288,106 @@ CREATE TABLE final_grades (
     published_at     DATETIME NULL,
     PRIMARY KEY (final_grade_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------
+-- Foreign keys (32)
+-- Added after all tables exist, because users, companies, positions
+-- and proposals refer to each other.
+-- RESTRICT keeps academic records. The only CASCADE removes a
+-- position's program list together with the position; a program that
+-- a position still accepts cannot be deleted (BR-13).
+-- ---------------------------------------------------------------
+
+ALTER TABLE users
+    ADD CONSTRAINT fk_users_company_id FOREIGN KEY (company_id)
+        REFERENCES companies (company_id) ON DELETE RESTRICT;
+
+ALTER TABLE student_profiles
+    ADD CONSTRAINT fk_student_profiles_student_id FOREIGN KEY (student_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_student_profiles_program_id FOREIGN KEY (program_id)
+        REFERENCES academic_programs (program_id) ON DELETE RESTRICT;
+
+ALTER TABLE company_proposals
+    ADD CONSTRAINT fk_company_proposals_student_id FOREIGN KEY (student_id)
+        REFERENCES student_profiles (student_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_company_proposals_semester_id FOREIGN KEY (semester_id)
+        REFERENCES semesters (semester_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_company_proposals_reviewed_by FOREIGN KEY (reviewed_by)
+        REFERENCES users (user_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_company_proposals_approved_position_id FOREIGN KEY (approved_position_id)
+        REFERENCES internship_positions (position_id) ON DELETE RESTRICT;
+
+ALTER TABLE internship_positions
+    ADD CONSTRAINT fk_internship_positions_company_id FOREIGN KEY (company_id)
+        REFERENCES companies (company_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_positions_semester_id FOREIGN KEY (semester_id)
+        REFERENCES semesters (semester_id) ON DELETE RESTRICT;
+
+ALTER TABLE position_programs
+    ADD CONSTRAINT fk_position_programs_position_id FOREIGN KEY (position_id)
+        REFERENCES internship_positions (position_id) ON DELETE CASCADE,
+    ADD CONSTRAINT fk_position_programs_program_id FOREIGN KEY (program_id)
+        REFERENCES academic_programs (program_id) ON DELETE RESTRICT;
+
+ALTER TABLE company_semester_quotas
+    ADD CONSTRAINT fk_company_semester_quotas_company_id FOREIGN KEY (company_id)
+        REFERENCES companies (company_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_company_semester_quotas_semester_id FOREIGN KEY (semester_id)
+        REFERENCES semesters (semester_id) ON DELETE RESTRICT;
+
+ALTER TABLE internship_applications
+    ADD CONSTRAINT fk_internship_applications_student_id FOREIGN KEY (student_id)
+        REFERENCES student_profiles (student_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_applications_position_id FOREIGN KEY (position_id)
+        REFERENCES internship_positions (position_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_applications_submitted_by FOREIGN KEY (submitted_by)
+        REFERENCES users (user_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_applications_reviewed_by FOREIGN KEY (reviewed_by)
+        REFERENCES users (user_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_applications_proposed_lecturer_id FOREIGN KEY (proposed_lecturer_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
+
+ALTER TABLE internship_assignments
+    ADD CONSTRAINT fk_internship_assignments_application_id FOREIGN KEY (application_id)
+        REFERENCES internship_applications (application_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_assignments_lecturer_id FOREIGN KEY (lecturer_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_internship_assignments_company_supervisor_id FOREIGN KEY (company_supervisor_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
+
+ALTER TABLE internship_milestones
+    ADD CONSTRAINT fk_internship_milestones_assignment_id FOREIGN KEY (assignment_id)
+        REFERENCES internship_assignments (assignment_id) ON DELETE RESTRICT;
+
+ALTER TABLE weekly_journals
+    ADD CONSTRAINT fk_weekly_journals_assignment_id FOREIGN KEY (assignment_id)
+        REFERENCES internship_assignments (assignment_id) ON DELETE RESTRICT;
+
+ALTER TABLE journal_feedback
+    ADD CONSTRAINT fk_journal_feedback_journal_id FOREIGN KEY (journal_id)
+        REFERENCES weekly_journals (journal_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_journal_feedback_reviewer_id FOREIGN KEY (reviewer_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
+
+ALTER TABLE notifications
+    ADD CONSTRAINT fk_notifications_user_id FOREIGN KEY (user_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
+
+ALTER TABLE company_evaluations
+    ADD CONSTRAINT fk_company_evaluations_assignment_id FOREIGN KEY (assignment_id)
+        REFERENCES internship_assignments (assignment_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_company_evaluations_evaluator_id FOREIGN KEY (evaluator_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
+
+ALTER TABLE lecturer_evaluations
+    ADD CONSTRAINT fk_lecturer_evaluations_assignment_id FOREIGN KEY (assignment_id)
+        REFERENCES internship_assignments (assignment_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_lecturer_evaluations_evaluator_id FOREIGN KEY (evaluator_id)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
+
+ALTER TABLE final_grades
+    ADD CONSTRAINT fk_final_grades_assignment_id FOREIGN KEY (assignment_id)
+        REFERENCES internship_assignments (assignment_id) ON DELETE RESTRICT,
+    ADD CONSTRAINT fk_final_grades_adjusted_by FOREIGN KEY (adjusted_by)
+        REFERENCES users (user_id) ON DELETE RESTRICT;
