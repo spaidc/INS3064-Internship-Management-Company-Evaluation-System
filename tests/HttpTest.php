@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Core\App;
+use App\Core\Csrf;
 use App\Core\Exceptions\HttpException;
 use App\Core\Request;
 use App\Core\Response;
@@ -101,6 +102,24 @@ final class HttpTest extends TestCase
         self::assertSame('', file_get_contents($this->log));
     }
 
+    public function testChangesNeedTheCsrfToken(): void
+    {
+        foreach (['get', 'post', 'put', 'delete'] as $method) {
+            $this->router->$method('/api/things', [FakeController::class, 'echoAction'], Router::PUBLIC);
+        }
+        $_SESSION = [];
+        self::assertSame(403, $this->send('POST', '/api/things', '')->status, 'No token exists yet');
+
+        $token = Csrf::token();
+        self::assertSame($token, Csrf::token());
+        foreach (['POST', 'PUT', 'DELETE'] as $method) {
+            self::assertSame(403, $this->send($method, '/api/things', '')->status);
+            self::assertSame(403, $this->send($method, '/api/things', str_repeat('0', 64))->status);
+            self::assertSame(200, $this->send($method, '/api/things', $token)->status);
+        }
+        self::assertSame(200, $this->send('GET', '/api/things', '')->status);
+    }
+
     public function testUnexpectedErrorIsLoggedButNotShown(): void
     {
         $this->router->get('/api/things', [FakeController::class, 'crashAction'], Router::PUBLIC);
@@ -173,8 +192,8 @@ final class HttpTest extends TestCase
         self::assertSame('&lt;b&gt; &quot;&#039;', View::e('<b> "\''));
     }
 
-    private function send(string $method, string $path): Response
+    private function send(string $method, string $path, ?string $token = null): Response
     {
-        return (new App($this->router))->handle(new Request($method, $path));
+        return (new App($this->router))->handle(new Request($method, $path, headers: ['x-csrf-token' => $token ?? Csrf::token()]));
     }
 }

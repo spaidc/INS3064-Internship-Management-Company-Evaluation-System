@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace App\Core;
 
 use App\Core\Exceptions\HttpException;
+use App\Middleware\CsrfMiddleware;
 use Throwable;
 
-/** One request from start to end: find the route, call the controller, turn errors into answers. */
+/** One request from start to end: find the route, run the checks, call the controller, turn errors into answers. */
 final class App
 {
+    /** Checked in this order before every controller. M1-04 adds login and role in front. */
+    private const MIDDLEWARE = [CsrfMiddleware::class];
+
     public function __construct(private readonly Router $router)
     {
     }
@@ -33,6 +37,9 @@ final class App
     {
         try {
             $route = $this->router->match($request->method, $request->path);
+            foreach (self::MIDDLEWARE as $middleware) {
+                (new $middleware())->check($request, $route);
+            }
             [$class, $method] = $route->action;
 
             return (new $class())->$method($request, ...$route->params);
