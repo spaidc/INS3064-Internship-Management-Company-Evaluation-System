@@ -6,7 +6,7 @@ use App\Core\Router;
 
 // API routes: every path starts with /api and returns JSON (spec 8.4).
 // Edit only inside your own block, so that merges do not conflict.
-// The Router class arrives with M1-03; public/index.php loads this file from then on.
+// See app/Core/Router.php for examples.
 return static function (Router $router): void {
     // ===== M1 START: auth, users, students, programs, companies, proposals =====
 
