@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Controllers\Web\HomeController;
 use App\Core\Router;
 
 // Page routes: they return HTML.
 // Edit only inside your own block, so that merges do not conflict.
-// The Router class arrives with M1-03; public/index.php loads this file from then on.
+// See app/Core/Router.php for examples.
 return static function (Router $router): void {
     // ===== M1 START: login, password, users, students, programs, companies, proposals =====
-
+    $router->get('/', [HomeController::class, 'index'], Router::PUBLIC);
     // ===== M1 END =====
 
 
