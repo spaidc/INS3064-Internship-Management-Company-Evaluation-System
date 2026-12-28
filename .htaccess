@@ -1,0 +1,10 @@
+# The project folder sits inside htdocs, so every request is sent to public/.
+# Without this, config/.env and the source code could be opened in a browser.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
