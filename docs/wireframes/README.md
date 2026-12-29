@@ -66,6 +66,6 @@ Khai báo trong `public/assets/css/tokens.css`: `--ease-out-expo`, `--ease-sprin
 | 1 | Đăng nhập (Cinematic Glass × Monochrome) | [`01-login.html`](./01-login.html) | `M4-01` | Đã hoàn thành |
 | 2 | Tổng quan (3D Bento × VNU-IS Portal) | [`02-dashboard.html`](./02-dashboard.html) | `M4-01` | Đã hoàn thành |
 | 3 | Danh sách vị trí (Visual Card Grid ↔ DataTable) | [`03-position-list.html`](./03-position-list.html) | `M4-01` | Đã hoàn thành |
-| 4 | Chi tiết đơn đăng ký | `04-application-detail.html` | `M4-02` | Sắp thực hiện |
-| 5 | Dòng thời gian nhật ký | `05-journal-timeline.html` | `M4-02` | Sắp thực hiện |
-| 6 | Bảng điểm cuối kỳ | `06-grade-board.html` | `M4-02` | Sắp thực hiện |
+| 4 | Chi tiết đơn đăng ký (Split-Pane + Stepper + BR Checks) | [`04-application-detail.html`](./04-application-detail.html) | `M4-02` | Đã hoàn thành |
+| 5 | Dòng thời gian nhật ký (12 tuần + Lịch sử phản hồi) | [`05-journal-timeline.html`](./05-journal-timeline.html) | `M4-02` | Đã hoàn thành |
+| 6 | Bảng điểm cuối kỳ (Admin + Kết quả SV + Modal BR-17) | [`06-grade-board.html`](./06-grade-board.html) | `M4-02` | Đã hoàn thành |
