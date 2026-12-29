@@ -1,0 +1,330 @@
+/*
+ * Design Tokens & Motion System — Monochrome Engineering × VNU-IS Portal
+ * Internship Management & Company Evaluation System (INS3064, Group 10)
+ * Owner: M4 (Kien)
+ *
+ * Design Direction (Direction D — Vercel, Cal.com, Linear light × VNU-IS Portal):
+ * - Crisp off-white canvas (#FAFAFA), pure white surfaces (#FFFFFF), sharp 1px zinc borders (#E4E4E7).
+ * - One primary colour: Charcoal (#18181B). One accent colour: Cobalt Blue (#2563EB).
+ * - Status badges use a neutral crisp white surface with hairline border, soft shadow,
+ *   semantic coloured dot + luminous outer halo ring, and high-contrast Vietnamese text
+ *   (no candy-coloured borders). Alert banners keep subtle tinted backgrounds.
+ * - Every foreground/background pair meets WCAG AA contrast (>= 4.5:1).
+ * - Zero CDN URLs. Local @font-face files for "Be Vietnam Pro" will be bundled under
+ *   public/assets/fonts/ in M4-03.
+ */
+
+:root {
+  /* === Brand Colours === */
+  --color-primary: #18181B;
+  --color-primary-hover: #27272A;
+  --color-primary-soft: #F4F4F5;
+  --color-primary-border: #D4D4D8;
+  --color-on-primary: #FFFFFF;
+
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-accent-soft: #EFF6FF;
+  --color-accent-border: #BFDBFE;
+  --color-on-accent: #FFFFFF;
+
+  /* === Neutral Zinc Gray Scale === */
+  --color-white: #FFFFFF;
+  --color-gray-50: #FAFAFA;
+  --color-gray-100: #F4F4F5;
+  --color-gray-200: #E4E4E7;
+  --color-gray-300: #D4D4D8;
+  --color-gray-400: #A1A1AA;
+  --color-gray-500: #71717A;
+  --color-gray-600: #52525B;
+  --color-gray-700: #3F3F46;
+  --color-gray-800: #27272A;
+  --color-gray-900: #18181B;
+  --color-gray-950: #09090B;
+
+  /* === Semantic Surface & Text Aliases === */
+  --color-bg: var(--color-gray-50);
+  --color-surface: var(--color-white);
+  --color-surface-subtle: var(--color-gray-100);
+  --color-sidebar-bg: var(--color-gray-900);
+  --color-sidebar-surface: var(--color-gray-800);
+  --color-sidebar-border: #2E2E32;
+  --color-sidebar-text: #E4E4E7;
+  --color-sidebar-muted: #A1A1AA;
+  --color-border: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-300);
+  --color-text: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-600);
+  --color-text-subtle: var(--color-gray-500);
+
+  /* === Frosted Glass Surface Tokens === */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-dark: rgba(24, 24, 27, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.30);
+  --glass-border-light: rgba(228, 228, 231, 0.85);
+
+  /* === Neutral Halo-Dot Status Badge Tokens (spec 9.3 & 5.3) === */
+  --badge-bg: #FFFFFF;
+  --badge-border: #E4E4E7;
+  --badge-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+
+  /* Gray: DRAFT, CLOSED, WITHDRAWN, CANCELLED, INACTIVE, TODO */
+  --status-draft-dot: #71717A;
+  --status-draft-ring: rgba(113, 113, 122, 0.18);
+  --status-draft-text: #52525B;
+  --status-draft-bg: #F4F4F5;
+  --status-draft-border: #D4D4D8;
+
+  /* Yellow: PENDING, SUBMITTED, IN_PROGRESS */
+  --status-pending-dot: #EAB308;
+  --status-pending-ring: rgba(234, 179, 8, 0.22);
+  --status-pending-text: #854D0E;
+  --status-pending-bg: #FEFCE8;
+  --status-pending-border: #FDE68A;
+
+  /* Orange: NEEDS_REVISION, NEEDS_INFO, INCOMPLETE */
+  --status-revision-dot: #F97316;
+  --status-revision-ring: rgba(249, 115, 22, 0.20);
+  --status-revision-text: #9A3412;
+  --status-revision-bg: #FFF7ED;
+  --status-revision-border: #FED7AA;
+
+  /* Green: APPROVED, PASSED, ACTIVE, OPEN, COMPLETED, DONE */
+  --status-approved-dot: #16A34A;
+  --status-approved-ring: rgba(22, 163, 74, 0.18);
+  --status-approved-text: #166534;
+  --status-approved-bg: #F0FDF4;
+  --status-approved-border: #BBF7D0;
+
+  /* Red: REJECTED, FAILED, LOCKED, at-risk */
+  --status-rejected-dot: #DC2626;
+  --status-rejected-ring: rgba(220, 38, 38, 0.18);
+  --status-rejected-text: #991B1B;
+  --status-rejected-bg: #FEF2F2;
+  --status-rejected-border: #FECACA;
+
+  /* === Typography === */
+  --font-sans: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.015em;
+  --tracking-wide: 0.04em;
+
+  /* === Spacing Scale (4px base) === */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+
+  /* === Border Radius === */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* === Elevation / Shadows === */
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(24, 24, 27, 0.09), 0 2px 6px -1px rgba(24, 24, 27, 0.04);
+  --shadow-lg: 0 18px 42px -10px rgba(24, 24, 27, 0.16), 0 4px 12px -2px rgba(24, 24, 27, 0.06);
+
+  /* === Layout Dimensions === */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 60px;
+  --content-max-width: 1320px;
+
+  /* === Z-index Layers === */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-sidebar: 200;
+  --z-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* === Motion & Animation Tokens === */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --duration-chart: 900ms;
+
+  /* === Accessibility & Focus === */
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28);
+}
+
+/* === Shared Sleek Neutral Halo-Dot Status Badge === */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px 4px 9px;
+  border-radius: var(--radius-full);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  box-shadow: var(--badge-shadow);
+  font-size: 12px;
+  font-weight: var(--font-medium);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+.status-badge.is-frosted {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.12);
+}
+.status-badge .s-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.status-badge.is-draft { color: var(--status-draft-text); }
+.status-badge.is-draft .s-dot {
+  background: var(--status-draft-dot);
+  box-shadow: 0 0 0 3px var(--status-draft-ring);
+}
+.status-badge.is-pending { color: var(--status-pending-text); }
+.status-badge.is-pending .s-dot {
+  background: var(--status-pending-dot);
+  box-shadow: 0 0 0 3px var(--status-pending-ring);
+}
+.status-badge.is-revision { color: var(--status-revision-text); }
+.status-badge.is-revision .s-dot {
+  background: var(--status-revision-dot);
+  box-shadow: 0 0 0 3px var(--status-revision-ring);
+}
+.status-badge.is-open { color: var(--status-approved-text); }
+.status-badge.is-open .s-dot {
+  background: var(--status-approved-dot);
+  box-shadow: 0 0 0 3px var(--status-approved-ring);
+}
+.status-badge.is-risk { color: var(--status-rejected-text); }
+.status-badge.is-risk .s-dot {
+  background: var(--status-rejected-dot);
+  box-shadow: 0 0 0 3px var(--status-rejected-ring);
+}
+
+/* === Reusable Keyframe Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes drawRing {
+  from { stroke-dashoffset: var(--ring-circumference, 376.99); }
+  to { stroke-dashoffset: var(--ring-offset, 113.10); }
+}
+
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* === Reusable Motion Utility Classes === */
+.anim-fade-in {
+  animation: fadeIn var(--duration-base) var(--ease-out-expo) both;
+}
+
+.anim-enter {
+  animation: fadeInUp var(--duration-slow) var(--ease-out-expo) both;
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-100) 25%,
+    var(--color-gray-200) 50%,
+    var(--color-gray-100) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* === Reduced Motion Accessibility === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

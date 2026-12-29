@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFF"/>
+      <stop offset="50%" stop-color="#EEF4FF"/>
+      <stop offset="100%" stop-color="#DDEAFF"/>
+    </linearGradient>
+    <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#BFDBFE" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="gSideL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="gSideR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.74"/>
+      <stop offset="100%" stop-color="#1E40AF" stop-opacity="0.88"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#2563EB" flood-opacity="0.22"/>
+    </filter>
+    <pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 15 L26 0 L52 15 L26 30 Z" fill="none" stroke="#BFDBFE" stroke-width="0.6" stroke-opacity="0.62"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="340" fill="url(#bg)"/>
+  <rect width="800" height="340" fill="url(#grid)" opacity="0.75"/>
+
+  <!-- Optical conduit pipelines -->
+  <path d="M100 220 L270 128 M530 222 L700 130 M200 288 L398 184 L602 290" stroke="#60A5FA" stroke-width="6" stroke-opacity="0.38" stroke-linecap="round"/>
+  <path d="M100 220 L270 128 M530 222 L700 130" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.75"/>
+
+  <!-- Concentric glass base ring -->
+  <ellipse cx="400" cy="242" rx="168" ry="60" fill="#FFFFFF" fill-opacity="0.86" stroke="#BFDBFE" stroke-width="1.6"/>
+  <ellipse cx="400" cy="242" rx="122" ry="44" fill="#DBEAFE" fill-opacity="0.62"/>
+
+  <!-- Stacked translucent Cobalt glass server modules -->
+  <g filter="url(#glow)">
+    <!-- Bottom module -->
+    <polygon points="312,186 400,138 488,186 400,234" fill="url(#gTop)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <polygon points="312,186 400,234 400,258 312,210" fill="url(#gSideL)"/>
+    <polygon points="400,234 488,186 488,210 400,258" fill="url(#gSideR)"/>
+    <!-- Subtle vent dots -->
+    <circle cx="426" cy="233" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="436" cy="227" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="446" cy="222" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="456" cy="216" r="2.2" fill="#FFFFFF" opacity="0.65"/>
+
+    <!-- Middle module -->
+    <polygon points="312,136 400,88 488,136 400,184" fill="url(#gTop)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <polygon points="312,136 400,184 400,208 312,160" fill="url(#gSideL)"/>
+    <polygon points="400,184 488,136 488,160 400,208" fill="url(#gSideR)"/>
+    <circle cx="426" cy="183" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="436" cy="177" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="446" cy="172" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- Top crystal glass cap -->
+    <polygon points="312,86 400,38 488,86 400,134" fill="#FFFFFF" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="2"/>
+    <polygon points="312,86 400,134 400,156 312,108" fill="#93C5FD" fill-opacity="0.86"/>
+    <polygon points="400,134 488,86 488,108 400,156" fill="#60A5FA" fill-opacity="0.88"/>
+    <polygon points="348,86 400,58 452,86 400,114" fill="none" stroke="#2563EB" stroke-opacity="0.45" stroke-width="1.6"/>
+  </g>
+
+  <!-- Floating side crystal nodes -->
+  <g filter="url(#glow)">
+    <polygon points="184,126 220,106 256,126 220,146" fill="#FFFFFF" fill-opacity="0.9" stroke="#BFDBFE"/>
+    <polygon points="184,126 220,146 220,164 184,144" fill="#93C5FD" fill-opacity="0.72"/>
+    <polygon points="220,146 256,126 256,144 220,164" fill="#3B82F6" fill-opacity="0.75"/>
+
+    <polygon points="560,116 592,98 624,116 592,134" fill="#FFFFFF" fill-opacity="0.9" stroke="#BFDBFE"/>
+    <polygon points="560,116 592,134 592,150 560,132" fill="#93C5FD" fill-opacity="0.72"/>
+    <polygon points="592,134 624,116 624,132 592,150" fill="#3B82F6" fill-opacity="0.75"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" fill="none">
+  <defs>
+    <linearGradient id="cTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="cLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="cRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#2563EB" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+  <!-- Soft pedestal ring -->
+  <ellipse cx="180" cy="222" rx="122" ry="42" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+  <ellipse cx="180" cy="222" rx="88" ry="30" fill="#DBEAFE" fill-opacity="0.55"/>
+
+  <g filter="url(#glow)">
+    <!-- Bottom stacked glass journal layer -->
+    <polygon points="88,176 180,126 272,176 180,226" fill="url(#cTop)" stroke="#FFFFFF" stroke-width="1.5"/>
+    <polygon points="88,176 180,226 180,244 88,194" fill="url(#cLeft)"/>
+    <polygon points="180,226 272,176 272,194 180,244" fill="url(#cRight)"/>
+
+    <!-- Middle stacked glass journal layer -->
+    <polygon points="94,132 180,85 266,132 180,179" fill="url(#cTop)" stroke="#FFFFFF" stroke-width="1.5"/>
+    <polygon points="94,132 180,179 180,196 94,149" fill="url(#cLeft)"/>
+    <polygon points="180,179 266,132 266,149 180,196" fill="url(#cRight)"/>
+
+    <!-- Top frosted crystal journal layer -->
+    <polygon points="100,88 180,44 260,88 180,132" fill="#FFFFFF" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1.8"/>
+    <polygon points="100,88 180,132 180,147 100,103" fill="#93C5FD" fill-opacity="0.88"/>
+    <polygon points="180,132 260,88 260,103 180,147" fill="#60A5FA" fill-opacity="0.90"/>
+
+    <!-- Abstract clean lines on top sheet -->
+    <path d="M140 86 L186 61 M154 94 L208 65 M168 102 L214 77" stroke="#2563EB" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+    <circle cx="218" cy="86" r="6" fill="#2563EB"/>
+  </g>
+
+  <!-- Floating glass accents -->
+  <rect x="64" y="96" width="16" height="16" rx="4" fill="#60A5FA" fill-opacity="0.48" transform="rotate(-14 72 104)"/>
+  <circle cx="288" cy="108" r="7" fill="#2563EB" fill-opacity="0.35"/>
+</svg>
