@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe 03 — Danh sách vị trí thực tập | Quản lý thực tập</title>
+  <link rel="stylesheet" href="../../public/assets/css/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .wf-bar {
+      background: var(--color-gray-950);
+      color: var(--color-gray-200);
+      font-size: var(--text-xs);
+      padding: var(--space-2) var(--space-4);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2);
+      border-bottom: 1px solid var(--color-sidebar-border);
+    }
+    .wf-bar strong { color: var(--color-white); }
+    .wf-bar a { color: #93C5FD; font-weight: var(--font-medium); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: var(--z-sticky); height: var(--topbar-height);
+      background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border); padding: 0 var(--space-5);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+    }
+    .topbar-left { display: flex; align-items: center; gap: var(--space-3); }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: var(--radius-full);
+      border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--color-gray-100); }
+    .top-brand { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--font-bold); font-size: var(--text-sm); }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: var(--radius-sm);
+      background: var(--color-primary); color: var(--color-white);
+      display: grid; place-items: center; font-size: var(--text-xs); font-weight: var(--font-bold);
+    }
+    .topbar-right { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+
+    .shell { display: flex; min-height: calc(100vh - 95px); position: relative; }
+    .sidebar {
+      width: var(--sidebar-width); flex-shrink: 0; padding: var(--space-4) var(--space-3);
+      background: var(--color-sidebar-bg); color: var(--color-sidebar-text);
+      display: flex; flex-direction: column; gap: var(--space-4);
+      border-right: 1px solid var(--color-sidebar-border);
+      transition: transform var(--duration-base) var(--ease-out-expo);
+    }
+    .nav-group { display: flex; flex-direction: column; gap: 2px; }
+    .nav-label {
+      font-size: 11px; font-weight: var(--font-semibold); text-transform: uppercase;
+      letter-spacing: var(--tracking-wide); color: var(--color-sidebar-muted);
+      padding: var(--space-2) var(--space-3) var(--space-1);
+    }
+    .nav-link {
+      position: relative; display: flex; align-items: center; gap: 10px;
+      padding: 8px var(--space-3); border-radius: var(--radius-md);
+      color: var(--color-sidebar-text); font-size: var(--text-xs); font-weight: var(--font-medium);
+      transition: background var(--duration-fast), color var(--duration-fast);
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: var(--color-white); text-decoration: none; }
+    .nav-link.is-active { background: var(--color-sidebar-surface); color: var(--color-white); font-weight: var(--font-semibold); }
+    .nav-link.is-active::before {
+      content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px;
+      border-radius: 0 3px 3px 0; background: var(--color-accent);
+    }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(9, 9, 11, 0.45); z-index: calc(var(--z-sidebar) - 1); }
+    .backdrop.is-open { display: block; }
+
+    .main {
+      flex: 1; min-width: 0; padding: var(--space-6);
+      max-width: var(--content-max-width); width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: var(--space-5);
+    }
+
+    /* Bright White × Cobalt Isometric Banner */
+    .dir-banner {
+      position: relative; border-radius: var(--radius-2xl);
+      background: var(--color-surface); color: var(--color-text);
+      overflow: hidden; padding: var(--space-8);
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: var(--space-5); flex-wrap: wrap; min-height: 184px;
+      border: 1px solid var(--color-border); box-shadow: var(--shadow-xs);
+      animation: fadeInUp var(--duration-slow) var(--ease-out-expo) both;
+    }
+    .banner-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: right center; pointer-events: none;
+    }
+    .banner-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, #FFFFFF 0%, #FFFFFF 42%, rgba(255, 255, 255, 0.65) 58%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .banner-copy, .banner-actions { position: relative; z-index: 2; }
+    .glass-stats { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+    .glass-chip {
+      padding: 4px 12px; border-radius: var(--radius-full);
+      background: var(--color-accent-soft); border: 1px solid var(--color-accent-border);
+      font-size: 11px; font-weight: var(--font-semibold); color: var(--color-accent-hover);
+      font-variant-numeric: tabular-nums;
+    }
+    .dir-banner h1 { margin: 0 0 var(--space-1); font-size: var(--text-2xl); font-weight: var(--font-bold); letter-spacing: var(--tracking-tight); color: var(--color-text); }
+    .dir-banner p { margin: 0; font-size: var(--text-xs); color: var(--color-text-muted); max-width: 520px; }
+
+    /* Signature Pill Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 var(--space-5); border-radius: var(--radius-full);
+      font-family: inherit; font-size: var(--text-xs); font-weight: var(--font-semibold);
+      border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+      transition: all var(--duration-fast), transform var(--duration-fast) var(--ease-spring);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { height: 32px; padding: 0 14px; font-size: 11px; }
+    .btn-white { background: var(--color-white); color: var(--color-gray-900); box-shadow: var(--shadow-sm); }
+    .btn-white:hover { background: var(--color-gray-100); transform: translateY(-1px); }
+    .btn-primary { background: var(--color-primary); color: var(--color-white); }
+    .btn-primary:hover { background: var(--color-primary-hover); transform: translateY(-1px); }
+    .btn-outline { background: var(--color-surface); color: var(--color-text); border-color: var(--color-border-strong); }
+    .btn-outline:hover { background: var(--color-gray-100); border-color: var(--color-gray-400); }
+    .btn-disabled { background: var(--color-gray-100); color: var(--color-gray-500); border-color: var(--color-border); cursor: not-allowed; }
+
+    /* Filter Card */
+    .filter-card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl); padding: var(--space-4);
+      box-shadow: var(--shadow-xs); display: flex; flex-direction: column; gap: var(--space-3);
+      animation: fadeInUp var(--duration-slow) 80ms var(--ease-out-expo) both;
+    }
+    .pill-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: var(--space-3);
+      padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      height: 32px; padding: 0 14px; border-radius: var(--radius-full);
+      border: 1px solid var(--color-border); background: var(--color-surface);
+      color: var(--color-text-muted); font-family: inherit; font-size: var(--text-xs);
+      font-weight: var(--font-medium); cursor: pointer; transition: all var(--duration-fast);
+    }
+    .filter-pill:hover { border-color: var(--color-gray-400); color: var(--color-text); }
+    .filter-pill.is-active { background: var(--color-gray-900); color: var(--color-white); border-color: var(--color-gray-900); font-weight: var(--font-semibold); }
+    .controls-right { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+    .seg-control {
+      display: inline-flex; padding: 3px; border-radius: var(--radius-full);
+      background: var(--color-gray-100); border: 1px solid var(--color-border); gap: 2px;
+    }
+    .seg-btn {
+      padding: 4px 12px; border: none; border-radius: var(--radius-full);
+      background: transparent; color: var(--color-text-muted);
+      font-family: inherit; font-size: 11px; font-weight: var(--font-medium); cursor: pointer;
+    }
+    .seg-btn.is-active { background: var(--color-surface); color: var(--color-text); font-weight: var(--font-semibold); box-shadow: var(--shadow-xs); }
+
+    .toolbar-grid {
+      display: grid; grid-template-columns: 2fr repeat(4, minmax(115px, 1fr)) auto;
+      gap: var(--space-3); align-items: end;
+    }
+    .field label { display: block; font-size: 11px; font-weight: var(--font-semibold); color: var(--color-text-muted); margin-bottom: 5px; }
+    .input, .select {
+      width: 100%; height: 38px; padding: 0 var(--space-3);
+      border: 1px solid var(--color-border-strong); border-radius: var(--radius-md);
+      background: var(--color-surface); color: var(--color-text);
+      font-family: inherit; font-size: var(--text-xs);
+    }
+    .input:focus, .select:focus { outline: none; border-color: var(--color-accent); box-shadow: var(--focus-ring); }
+
+    /* === Visual Showcase Card Grid (inspired by Olivia Rhye & Aiwanfo Faith!) === */
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5);
+      animation: fadeInUp var(--duration-slow) 140ms var(--ease-out-expo) both;
+    }
+    .pos-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+      display: flex; flex-direction: column;
+      transition: transform var(--duration-base) var(--ease-spring),
+                  box-shadow var(--duration-base) var(--ease-out-expo),
+                  border-color var(--duration-fast);
+    }
+    .pos-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-gray-300);
+    }
+    .pos-cover {
+      position: relative; height: 162px; overflow: hidden; background: #F5F9FF;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .pos-cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 700ms var(--ease-out-expo);
+    }
+    .pos-card:hover .pos-cover img { transform: scale(1.06); }
+    .pos-cover-badges {
+      position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .pos-cover-mode {
+      position: absolute; bottom: 12px; left: 14px;
+      padding: 4px 11px; border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(228, 228, 231, 0.9); box-shadow: var(--shadow-xs);
+      color: var(--color-text); font-size: 11px; font-weight: var(--font-semibold);
+    }
+    .pos-body { padding: var(--space-5); display: flex; flex-direction: column; flex: 1; gap: var(--space-3); }
+    .pos-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+    .co-badge {
+      width: 40px; height: 40px; border-radius: var(--radius-lg);
+      background: var(--color-gray-900); color: var(--color-white);
+      display: grid; place-items: center; font-weight: var(--font-bold); font-size: var(--text-xs);
+      flex-shrink: 0; border: 2px solid var(--color-white); box-shadow: var(--shadow-sm);
+    }
+    .co-badge.is-blue { background: var(--color-accent); }
+    .pos-card h2 { margin: 0; font-size: var(--text-base); font-weight: var(--font-bold); letter-spacing: var(--tracking-snug); }
+    .pos-company { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; display: block; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      padding: 3px 9px; border-radius: var(--radius-full);
+      background: var(--color-gray-100); color: var(--color-gray-700);
+      font-size: 11px; font-weight: var(--font-medium);
+    }
+    .pos-stats-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3); padding: var(--space-3) 0;
+      border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);
+      font-size: 11px;
+    }
+    .pos-stats-row span { color: var(--color-text-muted); display: block; }
+    .pos-stats-row strong { color: var(--color-text); font-weight: var(--font-semibold); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+    .quota-bar { height: 4px; border-radius: var(--radius-full); background: var(--color-gray-200); margin-top: 5px; overflow: hidden; }
+    .quota-fill { height: 100%; background: var(--color-accent); border-radius: var(--radius-full); }
+    .quota-fill.is-full { background: var(--status-rejected-dot); }
+    .pos-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: auto; }
+
+    /* === DataTable View === */
+    .table-card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-xs); overflow: hidden;
+      display: none;
+    }
+    .table-card.is-visible { display: block; animation: fadeIn var(--duration-base) var(--ease-out-expo) both; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+      background: var(--color-gray-900); color: var(--color-white);
+      font-size: 11px; font-weight: var(--font-semibold); text-transform: uppercase;
+      letter-spacing: var(--tracking-wide); text-align: left; padding: 12px var(--space-4); white-space: nowrap;
+    }
+    tbody td { padding: 14px var(--space-4); border-bottom: 1px solid var(--color-border); vertical-align: middle; font-size: var(--text-xs); }
+    tbody tr:hover { background: var(--color-gray-50); }
+    tbody tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Shared State Containers */
+    .state-panel {
+      display: none; background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-2xl); padding: var(--space-10) var(--space-5);
+      box-shadow: var(--shadow-xs);
+    }
+    .state-panel.is-visible { display: block; animation: fadeIn var(--duration-base) var(--ease-out-expo) both; }
+    .sk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+    .sk-card { border: 1px solid var(--color-border); border-radius: var(--radius-2xl); overflow: hidden; }
+    .sk-cover { height: 140px; }
+    .sk-body { padding: var(--space-4); display: flex; flex-direction: column; gap: 10px; }
+    .sk-line { height: 14px; border-radius: var(--radius-sm); }
+    .empty-box { text-align: center; max-width: 400px; margin: 0 auto; }
+    .empty-box img { width: 230px; height: auto; display: block; margin: 0 auto var(--space-3); }
+    .empty-box h2 { margin: 0 0 4px; font-size: var(--text-base); font-weight: var(--font-semibold); }
+    .empty-box p { margin: 0 0 var(--space-4); font-size: var(--text-xs); color: var(--color-text-muted); }
+    .error-banner {
+      max-width: 480px; margin: 0 auto; padding: var(--space-4); border-radius: var(--radius-lg);
+      background: var(--status-rejected-bg); color: var(--status-rejected-text);
+      border: 1px solid var(--status-rejected-border);
+      display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; font-size: var(--text-xs);
+    }
+
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted);
+      padding: var(--space-2) var(--space-1);
+    }
+    .pages { display: flex; gap: 4px; }
+    .page-btn {
+      min-width: 34px; height: 34px; padding: 0 10px;
+      border: 1px solid var(--color-border); border-radius: var(--radius-full);
+      background: var(--color-surface); color: var(--color-text);
+      font-family: inherit; font-size: var(--text-xs); cursor: pointer;
+    }
+    .page-btn.is-current { background: var(--color-gray-900); color: var(--color-white); border-color: var(--color-gray-900); font-weight: var(--font-semibold); }
+    .page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    @media (max-width: 1180px) { .toolbar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1023px) {
+      .sidebar { position: fixed; inset: 0 auto 0 0; z-index: var(--z-sidebar); transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+      .sidebar.is-open { transform: translateX(0); }
+    }
+    @media (max-width: 820px) {
+      .cards-grid, .sk-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .main { padding: var(--space-4); }
+      .dir-banner { padding: var(--space-6) var(--space-5); }
+      .toolbar-grid { grid-template-columns: 1fr; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr { padding: var(--space-4); border-bottom: 1px solid var(--color-border); }
+      tbody td { padding: 4px 0; border: none; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+      tbody td::before { content: attr(data-label); font-size: 11px; font-weight: var(--font-semibold); color: var(--color-text-muted); flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wf-bar">
+    <span><strong>WIREFRAME 03 / 06</strong> — Danh sách vị trí (Visual Card Grid ↔ DataTable · FR-06, FR-07, FR-26)</span>
+    <span><a href="02-dashboard.html">← Dashboard</a> · <a href="04-application-detail.html">Sang Chi tiết đơn →</a></span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <div class="top-brand"><div class="brand-mark" aria-hidden="true">IS</div><span>Quản lý thực tập</span></div>
+    </div>
+    <div class="topbar-right">
+      <span>HK1 2026–2027</span>
+      <a href="01-login.html">Đăng xuất</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <nav class="nav-group">
+        <div class="nav-label">Chung</div>
+        <a href="02-dashboard.html" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>Dashboard</a>
+        <a href="03-position-list.html" class="nav-link is-active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>Vị trí thực tập</a>
+        <a href="#" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>Đơn đăng ký</a>
+        <a href="#" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path></svg>Đề xuất công ty</a>
+        <a href="#" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>Nhật ký tuần</a>
+        <a href="#" class="nav-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>Bảng điểm</a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <section class="dir-banner">
+        <img src="../../public/assets/images/banner-positions-light.svg" alt="" class="banner-img" aria-hidden="true">
+        <div class="banner-scrim" aria-hidden="true"></div>
+        <div class="banner-copy">
+          <div class="glass-stats">
+            <span class="glass-chip">19 vị trí đang mở</span>
+            <span class="glass-chip">42 chỉ tiêu trống</span>
+            <span class="glass-chip">14 doanh nghiệp đối tác</span>
+          </div>
+          <h1>Danh sách vị trí thực tập</h1>
+          <p>Chuyển mượt giữa <strong>Dạng thẻ trực quan</strong> và <strong>Dạng bảng dữ liệu</strong>. Lọc đa tiêu chí không tải lại trang (FR-26).</p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn btn-primary">+ Tạo vị trí mới</button>
+        </div>
+      </section>
+
+      <section class="filter-card" aria-label="Bộ lọc vị trí">
+        <div class="pill-row">
+          <div class="pill-group" role="group" aria-label="Lọc nhanh">
+            <button type="button" class="filter-pill is-active" data-pill="all">Tất cả (4)</button>
+            <button type="button" class="filter-pill" data-pill="open">Đang mở (3)</button>
+            <button type="button" class="filter-pill" data-pill="available">Còn chỗ (2)</button>
+            <button type="button" class="filter-pill" data-pill="full">Hết chỗ (1)</button>
+            <button type="button" class="filter-pill" data-pill="closed">Đã đóng (1)</button>
+          </div>
+          <div class="controls-right">
+            <div class="seg-control" role="tablist" aria-label="Kiểu hiển thị">
+              <button type="button" class="seg-btn is-active" data-layout="cards" role="tab" aria-selected="true">Dạng thẻ</button>
+              <button type="button" class="seg-btn" data-layout="table" role="tab" aria-selected="false">Dạng bảng</button>
+            </div>
+            <div class="seg-control" role="tablist" aria-label="Trạng thái tải">
+              <button type="button" class="seg-btn is-active" data-vstate="data" role="tab" aria-selected="true">Dữ liệu</button>
+              <button type="button" class="seg-btn" data-vstate="loading" role="tab" aria-selected="false">Đang tải</button>
+              <button type="button" class="seg-btn" data-vstate="empty" role="tab" aria-selected="false">Trống</button>
+              <button type="button" class="seg-btn" data-vstate="error" role="tab" aria-selected="false">Lỗi</button>
+            </div>
+          </div>
+        </div>
+
+        <form class="toolbar-grid" onsubmit="return false;">
+          <div class="field"><label for="f-q">Tìm kiếm (tên vị trí, công ty)</label><input id="f-q" type="search" class="input" placeholder="Nhập từ khóa, vd: Backend, FPT..."></div>
+          <div class="field"><label for="f-sem">Kỳ thực tập</label><select id="f-sem" class="select"><option selected>HK1 2026–2027</option><option>HK2 2025–2026</option></select></div>
+          <div class="field"><label for="f-prog">Ngành học</label><select id="f-prog" class="select"><option value="">Tất cả ngành</option><option value="CNTT">CNTT</option><option value="KHDL">Khoa học dữ liệu</option><option value="HTTT">Hệ thống thông tin</option></select></div>
+          <div class="field"><label for="f-mode">Hình thức</label><select id="f-mode" class="select"><option value="">Tất cả</option><option value="ONSITE">ONSITE</option><option value="REMOTE">REMOTE</option><option value="HYBRID">HYBRID</option></select></div>
+          <div class="field"><label for="f-status">Trạng thái</label><select id="f-status" class="select"><option value="">Tất cả</option><option value="OPEN">Đang mở</option><option value="CLOSED">Đã đóng</option></select></div>
+          <button type="button" class="btn btn-outline" id="reset-btn">Đặt lại</button>
+        </form>
+      </section>
+
+      <!-- Visual Showcase Card Grid (Default View) -->
+      <section class="cards-grid" id="cards-view" aria-label="Danh sách vị trí dạng thẻ">
+        <article class="pos-card" data-status="OPEN" data-full="0" data-mode="HYBRID" data-progs="CNTT,HTTT" data-text="backend php fpt software">
+          <div class="pos-cover">
+            <img src="../../public/assets/images/cover-backend-light.svg" alt="" aria-hidden="true">
+            <div class="pos-cover-badges"><span class="status-badge is-open is-frosted" title="OPEN"><span class="s-dot"></span>Đang mở</span></div>
+            <span class="pos-cover-mode">HYBRID · Cầu Giấy, HN</span>
+          </div>
+          <div class="pos-body">
+            <div class="pos-head-row">
+              <div><h2>Thực tập sinh Backend PHP</h2><span class="pos-company">FPT Software</span></div>
+              <div class="co-badge is-blue" aria-hidden="true">FP</div>
+            </div>
+            <div class="tags"><span class="tag">CNTT</span><span class="tag">Hệ thống thông tin</span></div>
+            <div class="pos-stats-row">
+              <div><span>Chỉ tiêu</span><strong>3 / 5 chỗ</strong><div class="quota-bar"><div class="quota-fill" style="width:60%;"></div></div></div>
+              <div><span>Hạn đăng ký</span><strong>15/01/2027</strong></div>
+              <div><span>Còn lại</span><strong style="color:var(--color-accent);">2 chỗ trống</strong></div>
+            </div>
+            <div class="pos-foot">
+              <button type="button" class="btn btn-outline btn-sm">Chi tiết</button>
+              <button type="button" class="btn btn-primary btn-sm">Đăng ký ngay →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pos-card" data-status="OPEN" data-full="1" data-mode="ONSITE" data-progs="KHDL,HTTT" data-text="phan tich du lieu data analyst viettel solutions">
+          <div class="pos-cover">
+            <img src="../../public/assets/images/cover-data-light.svg" alt="" aria-hidden="true">
+            <div class="pos-cover-badges">
+              <span class="status-badge is-risk is-frosted" title="FULL"><span class="s-dot"></span>Hết chỗ</span>
+              <span class="status-badge is-open is-frosted" title="OPEN"><span class="s-dot"></span>Đang mở</span>
+            </div>
+            <span class="pos-cover-mode">ONSITE · Đống Đa, HN</span>
+          </div>
+          <div class="pos-body">
+            <div class="pos-head-row">
+              <div><h2>Thực tập sinh Phân tích dữ liệu</h2><span class="pos-company">Viettel Solutions</span></div>
+              <div class="co-badge" aria-hidden="true">VT</div>
+            </div>
+            <div class="tags"><span class="tag">Khoa học dữ liệu</span><span class="tag">Hệ thống thông tin</span></div>
+            <div class="pos-stats-row">
+              <div><span>Chỉ tiêu</span><strong>4 / 4 chỗ</strong><div class="quota-bar"><div class="quota-fill is-full" style="width:100%;"></div></div></div>
+              <div><span>Hạn đăng ký</span><strong>15/01/2027</strong></div>
+              <div><span>Còn lại</span><strong style="color:var(--status-rejected-text);">Đã đủ chỉ tiêu</strong></div>
+            </div>
+            <div class="pos-foot">
+              <button type="button" class="btn btn-outline btn-sm">Chi tiết</button>
+              <button type="button" class="btn btn-disabled btn-sm" disabled>Đã hết chỗ</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pos-card" data-status="OPEN" data-full="0" data-mode="REMOTE" data-progs="CNTT" data-text="ui ux design misa jsc thiet ke">
+          <div class="pos-cover" style="background: #FAFAFA;">
+            <img src="../../public/assets/images/cover-isometric-light.jpg" alt="" aria-hidden="true" style="object-position: right center;">
+            <div class="pos-cover-badges"><span class="status-badge is-open is-frosted" title="OPEN"><span class="s-dot"></span>Đang mở</span></div>
+            <span class="pos-cover-mode">REMOTE · Làm việc từ xa</span>
+          </div>
+          <div class="pos-body">
+            <div class="pos-head-row">
+              <div><h2>Thực tập sinh UI/UX Design</h2><span class="pos-company">MISA JSC</span></div>
+              <div class="co-badge is-blue" aria-hidden="true">MS</div>
+            </div>
+            <div class="tags"><span class="tag">CNTT</span><span class="tag">Thiết kế đa phương tiện</span></div>
+            <div class="pos-stats-row">
+              <div><span>Chỉ tiêu</span><strong>1 / 3 chỗ</strong><div class="quota-bar"><div class="quota-fill" style="width:33%;"></div></div></div>
+              <div><span>Hạn đăng ký</span><strong>20/01/2027</strong></div>
+              <div><span>Còn lại</span><strong style="color:var(--color-accent);">2 chỗ trống</strong></div>
+            </div>
+            <div class="pos-foot">
+              <button type="button" class="btn btn-outline btn-sm">Chi tiết</button>
+              <button type="button" class="btn btn-primary btn-sm">Đăng ký ngay →</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pos-card" data-status="CLOSED" data-full="1" data-mode="ONSITE" data-progs="CNTT,HTTT" data-text="qa automation vnpt it kiem thu">
+          <div class="pos-cover" style="background: #F8FAFF;">
+            <img src="../../public/assets/images/hero-campus.jpg" alt="" aria-hidden="true" style="object-position: right center;">
+            <div class="pos-cover-badges"><span class="status-badge is-draft is-frosted" title="CLOSED"><span class="s-dot"></span>Đã đóng</span></div>
+            <span class="pos-cover-mode">ONSITE · Nam Từ Liêm, HN</span>
+          </div>
+          <div class="pos-body">
+            <div class="pos-head-row">
+              <div><h2>Thực tập sinh QA Automation</h2><span class="pos-company">VNPT-IT</span></div>
+              <div class="co-badge" aria-hidden="true">VN</div>
+            </div>
+            <div class="tags"><span class="tag">CNTT</span><span class="tag">Hệ thống thông tin</span></div>
+            <div class="pos-stats-row">
+              <div><span>Chỉ tiêu</span><strong>2 / 2 chỗ</strong><div class="quota-bar"><div class="quota-fill" style="width:100%; background:var(--color-gray-400);"></div></div></div>
+              <div><span>Hạn đăng ký</span><strong>31/12/2026</strong></div>
+              <div><span>Tình trạng</span><strong>Đã khóa đơn</strong></div>
+            </div>
+            <div class="pos-foot">
+              <button type="button" class="btn btn-outline btn-sm">Chi tiết</button>
+              <span style="font-size:11px; color:var(--color-text-muted);">Hết hạn nhận đơn</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- DataTable View -->
+      <section class="table-card" id="table-view" aria-label="Danh sách vị trí dạng bảng">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vị trí &amp; Doanh nghiệp</th><th>Ngành phù hợp</th><th>Hình thức</th><th>Chỉ tiêu</th><th>Hạn đăng ký</th><th>Trạng thái</th><th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="pos-tbody">
+              <tr data-status="OPEN" data-full="0" data-mode="HYBRID" data-progs="CNTT,HTTT" data-text="backend php fpt software">
+                <td data-label="Vị trí"><strong>Thực tập sinh Backend PHP</strong><br><span class="pos-company">FPT Software</span></td>
+                <td data-label="Ngành"><div class="tags"><span class="tag">CNTT</span><span class="tag">HTTT</span></div></td>
+                <td data-label="Hình thức">HYBRID</td>
+                <td data-label="Chỉ tiêu" class="mono"><strong>3</strong> / 5</td>
+                <td data-label="Hạn" class="mono">15/01/2027</td>
+                <td data-label="Trạng thái"><span class="status-badge is-open" title="OPEN"><span class="s-dot"></span>Đang mở</span></td>
+                <td data-label="Thao tác"><button type="button" class="btn btn-primary btn-sm">Đăng ký</button></td>
+              </tr>
+              <tr data-status="OPEN" data-full="1" data-mode="ONSITE" data-progs="KHDL,HTTT" data-text="phan tich du lieu data analyst viettel solutions">
+                <td data-label="Vị trí"><strong>Thực tập sinh Phân tích dữ liệu</strong><br><span class="pos-company">Viettel Solutions</span></td>
+                <td data-label="Ngành"><div class="tags"><span class="tag">KHDL</span><span class="tag">HTTT</span></div></td>
+                <td data-label="Hình thức">ONSITE</td>
+                <td data-label="Chỉ tiêu" class="mono"><strong>4</strong> / 4</td>
+                <td data-label="Hạn" class="mono">15/01/2027</td>
+                <td data-label="Trạng thái"><span class="status-badge is-risk" title="FULL"><span class="s-dot"></span>Hết chỗ</span></td>
+                <td data-label="Thao tác"><button type="button" class="btn btn-disabled btn-sm" disabled>Hết chỗ</button></td>
+              </tr>
+              <tr data-status="OPEN" data-full="0" data-mode="REMOTE" data-progs="CNTT" data-text="ui ux design misa jsc thiet ke">
+                <td data-label="Vị trí"><strong>Thực tập sinh UI/UX Design</strong><br><span class="pos-company">MISA JSC</span></td>
+                <td data-label="Ngành"><div class="tags"><span class="tag">CNTT</span></div></td>
+                <td data-label="Hình thức">REMOTE</td>
+                <td data-label="Chỉ tiêu" class="mono"><strong>1</strong> / 3</td>
+                <td data-label="Hạn" class="mono">20/01/2027</td>
+                <td data-label="Trạng thái"><span class="status-badge is-open" title="OPEN"><span class="s-dot"></span>Đang mở</span></td>
+                <td data-label="Thao tác"><button type="button" class="btn btn-primary btn-sm">Đăng ký</button></td>
+              </tr>
+              <tr data-status="CLOSED" data-full="1" data-mode="ONSITE" data-progs="CNTT,HTTT" data-text="qa automation vnpt it kiem thu">
+                <td data-label="Vị trí"><strong>Thực tập sinh QA Automation</strong><br><span class="pos-company">VNPT-IT</span></td>
+                <td data-label="Ngành"><div class="tags"><span class="tag">CNTT</span><span class="tag">HTTT</span></div></td>
+                <td data-label="Hình thức">ONSITE</td>
+                <td data-label="Chỉ tiêu" class="mono"><strong>2</strong> / 2</td>
+                <td data-label="Hạn" class="mono">31/12/2026</td>
+                <td data-label="Trạng thái"><span class="status-badge is-draft" title="CLOSED"><span class="s-dot"></span>Đã đóng</span></td>
+                <td data-label="Thao tác"><button type="button" class="btn btn-outline btn-sm">Chi tiết</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- States -->
+      <section class="state-panel" id="v-loading" role="status">
+        <div class="sk-grid">
+          <div class="sk-card"><div class="sk-cover shimmer-bar"></div><div class="sk-body"><div class="sk-line shimmer-bar" style="width:65%;"></div><div class="sk-line shimmer-bar" style="width:40%;"></div></div></div>
+          <div class="sk-card"><div class="sk-cover shimmer-bar"></div><div class="sk-body"><div class="sk-line shimmer-bar" style="width:72%;"></div><div class="sk-line shimmer-bar" style="width:48%;"></div></div></div>
+        </div>
+      </section>
+
+      <section class="state-panel" id="v-empty">
+        <div class="empty-box">
+          <img src="../../public/assets/images/empty-state.png" alt="Minh họa không tìm thấy vị trí">
+          <h2>Không tìm thấy vị trí phù hợp</h2>
+          <p>Thử xóa từ khóa tìm kiếm hoặc chọn lại "Tất cả" để xem các vị trí đang mở.</p>
+          <button type="button" class="btn btn-outline" id="empty-reset">Xóa bộ lọc</button>
+        </div>
+      </section>
+
+      <section class="state-panel" id="v-error" role="alert">
+        <div class="error-banner">
+          <span><strong>Không thể tải danh sách vị trí.</strong> Vui lòng thử lại sau ít phút.</span>
+          <button type="button" class="btn btn-outline" id="v-retry">Thử lại</button>
+        </div>
+      </section>
+
+      <nav class="pagination" aria-label="Phân trang danh sách vị trí">
+        <span id="page-summary">Hiển thị <strong>4</strong> / <strong>4</strong> vị trí mẫu</span>
+        <div class="pages">
+          <button type="button" class="page-btn" disabled>Trước</button>
+          <button type="button" class="page-btn is-current" aria-current="page">1</button>
+          <button type="button" class="page-btn" disabled>Sau</button>
+        </div>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const toggle = document.getElementById('sidebar-toggle');
+      const backdrop = document.getElementById('backdrop');
+      toggle.addEventListener('click', () => {
+        const open = sidebar.classList.toggle('is-open');
+        backdrop.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      backdrop.addEventListener('click', () => {
+        sidebar.classList.remove('is-open');
+        backdrop.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+
+      const cards = Array.from(document.querySelectorAll('#cards-view .pos-card'));
+      const rows = Array.from(document.querySelectorAll('#pos-tbody tr'));
+      const cardsView = document.getElementById('cards-view');
+      const tableView = document.getElementById('table-view');
+      const loadingEl = document.getElementById('v-loading');
+      const emptyEl = document.getElementById('v-empty');
+      const errorEl = document.getElementById('v-error');
+      const q = document.getElementById('f-q');
+      const prog = document.getElementById('f-prog');
+      const mode = document.getElementById('f-mode');
+      const status = document.getElementById('f-status');
+      const summary = document.getElementById('page-summary');
+      let activePill = 'all';
+      let currentLayout = 'cards';
+
+      function matchItem(el) {
+        const kw = q.value.trim().toLowerCase();
+        if (kw && !el.dataset.text.includes(kw)) return false;
+        if (prog.value && !el.dataset.progs.split(',').includes(prog.value)) return false;
+        if (mode.value && el.dataset.mode !== mode.value) return false;
+        if (status.value && el.dataset.status !== status.value) return false;
+        if (activePill === 'open' && el.dataset.status !== 'OPEN') return false;
+        if (activePill === 'available' && !(el.dataset.status === 'OPEN' && el.dataset.full === '0')) return false;
+        if (activePill === 'full' && !(el.dataset.status === 'OPEN' && el.dataset.full === '1')) return false;
+        if (activePill === 'closed' && el.dataset.status !== 'CLOSED') return false;
+        return true;
+      }
+
+      function setViewState(key) {
+        document.querySelectorAll('[data-vstate]').forEach(b => {
+          const on = b.dataset.vstate === key;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        cardsView.style.display = (key === 'data' && currentLayout === 'cards') ? 'grid' : 'none';
+        tableView.classList.toggle('is-visible', key === 'data' && currentLayout === 'table');
+        loadingEl.classList.toggle('is-visible', key === 'loading');
+        emptyEl.classList.toggle('is-visible', key === 'empty');
+        errorEl.classList.toggle('is-visible', key === 'error');
+      }
+
+      function applyFilters() {
+        let shown = 0;
+        cards.forEach((c, idx) => {
+          const ok = matchItem(c);
+          c.style.display = ok ? 'flex' : 'none';
+          rows[idx].style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        summary.innerHTML = 'Hiển thị <strong>' + shown + '</strong> / <strong>' + cards.length + '</strong> vị trí mẫu';
+        setViewState(shown === 0 ? 'empty' : 'data');
+      }
+
+      function resetAll() {
+        q.value = ''; prog.value = ''; mode.value = ''; status.value = ''; activePill = 'all';
+        document.querySelectorAll('[data-pill]').forEach(p => p.classList.toggle('is-active', p.dataset.pill === 'all'));
+        applyFilters();
+      }
+
+      document.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', () => {
+        currentLayout = b.dataset.layout;
+        document.querySelectorAll('[data-layout]').forEach(x => {
+          const on = x === b;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-selected', String(on));
+        });
+        applyFilters();
+      }));
+      document.querySelectorAll('[data-pill]').forEach(p => p.addEventListener('click', () => {
+        activePill = p.dataset.pill;
+        document.querySelectorAll('[data-pill]').forEach(x => x.classList.toggle('is-active', x === p));
+        applyFilters();
+      }));
+      [q, prog, mode, status].forEach(el => el.addEventListener('input', applyFilters));
+      document.getElementById('reset-btn').addEventListener('click', resetAll);
+      document.getElementById('empty-reset').addEventListener('click', resetAll);
+      document.getElementById('v-retry').addEventListener('click', applyFilters);
+      document.querySelectorAll('[data-vstate]').forEach(b => b.addEventListener('click', () => setViewState(b.dataset.vstate)));
+    })();
+  </script>
+</body>
+</html>

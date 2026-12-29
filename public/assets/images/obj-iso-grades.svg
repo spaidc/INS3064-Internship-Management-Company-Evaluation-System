@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" fill="none">
+  <defs>
+    <linearGradient id="bBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="bLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BFDBFE"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#2563EB" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+
+  <!-- Soft translucent isometric platform -->
+  <ellipse cx="180" cy="224" rx="126" ry="42" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+  <ellipse cx="180" cy="224" rx="88" ry="29" fill="#DBEAFE" fill-opacity="0.58"/>
+
+  <!-- Crystal ascending bar chart columns -->
+  <g filter="url(#glow)">
+    <!-- Bar 1 -->
+    <polygon points="104,174 128,161 152,174 128,187" fill="#EFF6FF" stroke="#FFFFFF" stroke-width="1.2"/>
+    <polygon points="104,174 128,187 128,220 104,207" fill="url(#bLight)"/>
+    <polygon points="128,187 152,174 152,207 128,220" fill="#2563EB" fill-opacity="0.72"/>
+
+    <!-- Bar 2 -->
+    <polygon points="154,132 178,119 202,132 178,145" fill="#EFF6FF" stroke="#FFFFFF" stroke-width="1.2"/>
+    <polygon points="154,132 178,145 178,226 154,213" fill="url(#bLight)"/>
+    <polygon points="178,145 202,132 202,213 178,226" fill="url(#bBlue)"/>
+
+    <!-- Bar 3 (tallest vibrant Cobalt) -->
+    <polygon points="204,84 228,71 252,84 228,97" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1.4"/>
+    <polygon points="204,84 228,97 228,218 204,205" fill="#60A5FA"/>
+    <polygon points="228,97 252,84 252,205 228,218" fill="url(#bBlue)"/>
+
+    <!-- Floating translucent glass grade ring -->
+    <circle cx="116" cy="96" r="28" fill="#FFFFFF" fill-opacity="0.88" stroke="#DBEAFE" stroke-width="2"/>
+    <circle cx="116" cy="96" r="20" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+    <path d="M116 76 A20 20 0 1 1 97 103" fill="none" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating glass spheres -->
+  <circle cx="272" cy="112" r="11" fill="#60A5FA" fill-opacity="0.45"/>
+  <circle cx="272" cy="112" r="5" fill="#FFFFFF" fill-opacity="0.72"/>
+  <circle cx="80" cy="164" r="7" fill="#2563EB" fill-opacity="0.34"/>
+</svg>

@@ -116,8 +116,8 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 
 | ID | Task | Due | PR | Status | Done on | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| M4-01 | Colours, font, 3 wireframes | Sun 27 Dec | | `TODO` | | |
-| M4-02 | 3 more wireframes, stubs | Mon 28 Dec | PR | `TODO` | | |
+| M4-01 | Colours, font, 3 wireframes | Sun 27 Dec | | `DONE` | Tue 29 Dec | |
+| M4-02 | 3 more wireframes, stubs | Mon 28 Dec | PR | `DONE` | Tue 29 Dec | |
 | M4-03 | Layout, menus, badges, local assets | Tue 29 Dec | | `TODO` | | |
 | M4-04 | api.js, DataTable, FormHelper | Wed 30 Dec | PR | `TODO` | | |
 | M4-05 | Semesters API | Thu 31 Dec | | `TODO` | | |
