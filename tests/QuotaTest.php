@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Core\App;
+use App\Core\Auth;
 use App\Core\Clock;
 use App\Core\Csrf;
 use App\Core\Database;
@@ -45,6 +46,7 @@ final class QuotaTest extends SchemaTestCase
     protected function setUp(): void
     {
         Clock::fix('2027-01-10 08:00:00');
+        self::actAs(User::ADMIN);
         self::$db->query('SET foreign_key_checks = 0');
         foreach (self::column('SHOW TABLES') as $table) {
             self::$db->query("DELETE FROM $table");
@@ -59,6 +61,7 @@ final class QuotaTest extends SchemaTestCase
     protected function tearDown(): void
     {
         Clock::fix(null);
+        Auth::actAs(null);
     }
 
     public function testCreateReadUpdateDelete(): void
@@ -165,6 +168,26 @@ final class QuotaTest extends SchemaTestCase
         }
     }
 
+    /** BR-12: quotas are for Admin only. */
+    public function testRoles(): void
+    {
+        $input = ['company_id' => 1, 'semester_id' => 1, 'max_interns' => 9];
+        foreach ([User::STUDENT, User::LECTURER, User::COMPANY_SUPERVISOR, null] as $role) {
+            $role === null ? Auth::actAs(null) : self::actAs($role);
+            foreach ([
+                ['GET', '/api/quotas'], ['POST', '/api/quotas'],
+                ['GET', self::PATH], ['PUT', self::PATH], ['DELETE', self::PATH],
+            ] as [$method, $path]) {
+                self::assertSame(
+                    $role === null ? 401 : 403,
+                    $this->send($method, $path, $input)->status,
+                    ($role ?? 'nobody') . " $method $path"
+                );
+            }
+        }
+        self::assertSame([5], array_map('intval', self::column('SELECT max_interns FROM company_semester_quotas')));
+    }
+
     public function testFiltersAndPaging(): void
     {
         self::insert('companies', ['company_id' => 2, 'company_name' => 'C2', 'created_at' => '2027-01-05 08:00:00']);
@@ -255,6 +278,11 @@ final class QuotaTest extends SchemaTestCase
             self::assertSame($from, $status());
         }
         self::assertSame(404, $complete(99));
+    }
+
+    private static function actAs(string $role): void
+    {
+        Auth::actAs(new User(1, $role, 'U', 'u@example.test', $role === User::COMPANY_SUPERVISOR ? 1 : null));
     }
 
     /**
