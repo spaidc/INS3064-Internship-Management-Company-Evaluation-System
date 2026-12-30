@@ -19,8 +19,8 @@ You need XAMPP with **PHP 8.2** and MariaDB 10.4, Git, and [Composer](https://ge
    ```
 
 4. Fill in the database values in `config\.env`. Never commit this file.
-5. Start Apache and MySQL in XAMPP. In phpMyAdmin, create the database `internship_management` with collation `utf8mb4_unicode_ci`, then import `database/schema.sql` once it is on `main`.
-6. Open <http://localhost/internship/>. The page must say "Cài đặt thành công."
+5. Start Apache and MySQL in XAMPP, then run `php bin/reset-demo.php`. It creates the tables and the demo data. **It deletes everything already in that database.**
+6. Open <http://localhost/internship/>. You must see the login page. Log in with a demo account from the top of `database/seed.sql`, for example `admin@ins3064.edu.vn`; the password is `Demo@1234`.
 
 Use Apache, not `php -S`: the built-in server handles one request at a time and hides quota race problems.
 

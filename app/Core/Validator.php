@@ -54,6 +54,17 @@ final class Validator
         return $value;
     }
 
+    /** Exactly as typed, because spaces belong to a password. */
+    public function password(string $field): ?string
+    {
+        $value = $this->input[$field] ?? '';
+        if (!is_string($value) || str_contains($value, "\0")) {
+            return $this->error($field, 'Giá trị không hợp lệ.');
+        }
+
+        return $value === '' ? $this->error($field, 'Không được để trống.') : $value;
+    }
+
     /** Only http and https, because "javascript:" in a link would run code. */
     public function url(string $field, int $max = 255, bool $required = true): ?string
     {

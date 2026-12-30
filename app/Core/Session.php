@@ -8,7 +8,7 @@ namespace App\Core;
 final class Session
 {
     /** Log out after two hours without a request, so a long journal can be written in peace. */
-    private const LIFETIME = 7200;
+    public const LIFETIME = 7200;
 
     public static function get(string $key): mixed
     {
@@ -21,6 +21,16 @@ final class Session
     {
         self::start();
         $_SESSION[$key] = $value;
+    }
+
+    /** Empties the session and gives it a new ID, for login and logout. */
+    public static function restart(): void
+    {
+        self::start();
+        $_SESSION = [];
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
     }
 
     private static function start(): void
