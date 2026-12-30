@@ -10,7 +10,9 @@ use App\Core\Router;
 // See app/Core/Router.php for examples.
 return static function (Router $router): void {
     // ===== M1 START: login, password, users, students, programs, companies, proposals =====
-    $router->get('/', [HomeController::class, 'index'], Router::PUBLIC);
+    $router->get('/', [HomeController::class, 'index'], Router::LOGGED_IN);
+    $router->get('/login', [App\Controllers\Web\AuthController::class, 'login'], Router::PUBLIC);
+    $router->get('/change-password', [App\Controllers\Web\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
     // ===== M1 END =====
 
 

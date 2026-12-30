@@ -47,7 +47,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M1-01 | Project skeleton, Composer, install steps | Sun 27 Dec | PR | `DONE` | Sun 27 Dec | Lecturer questions sent |
 | M1-02 | Database, Clock, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | `Auth::user` and `withdrawOpen` are stubs |
 | M1-03 | Router, response, CSRF, validator | Tue 29 Dec | PR | `DONE` | Mon 28 Dec | Route roles are checked from M1-04 on |
-| M1-04 | Login, change password, permission check | Wed 30 Dec | PR | `TODO` | | |
+| M1-04 | Login, change password, permission check | Wed 30 Dec | PR | `DONE` | Wed 30 Dec | Tests set the user with `Auth::actAs()`; `/` is a simple page until M4-09 |
 | M1-05 | Program CRUD (the example) | Thu 31 Dec | PR | `TODO` | | |
 | M1-06 | User accounts | Fri 1 Jan | | `TODO` | | |
 | M1-07 | Student profiles | Sat 2 Jan | | `TODO` | | |

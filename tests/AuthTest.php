@@ -38,7 +38,9 @@ final class AuthTest extends TestCase
         $this->pdo->beginTransaction();
 
         $this->router = new Router();
-        (require dirname(__DIR__) . '/routes/api.php')($this->router);
+        foreach (['web', 'api'] as $file) {
+            (require dirname(__DIR__) . "/routes/$file.php")($this->router);
+        }
         $action = [FakeController::class, 'echoAction'];
         $this->router->get('/api/test/public', $action, Router::PUBLIC);
         $this->router->get('/api/test/any', $action, Router::LOGGED_IN);
@@ -222,7 +224,27 @@ final class AuthTest extends TestCase
         }
     }
 
-    private function addUser(string $role, bool $mustChange = false): int
+    public function testPagesFollowTheLogin(): void
+    {
+        $this->addUser(User::STUDENT, mustChange: true, name: '<b>An</b>');
+        self::assertStringContainsString(Csrf::token(), $this->send('GET', '/login')->body);
+        foreach (['/', '/change-password'] as $path) {
+            self::assertStringEndsWith('/login', $this->send('GET', $path)->headers['Location']);
+        }
+
+        $this->login();
+        self::assertStringEndsWith('/', $this->send('GET', '/login')->headers['Location']);
+        self::assertStringEndsWith('/change-password', $this->send('GET', '/')->headers['Location']);
+        self::assertStringContainsString('mật khẩu tạm', $this->send('GET', '/change-password')->body);
+
+        $this->changePassword();
+        $home = $this->send('GET', '/')->body;
+        self::assertStringContainsString('Xin chào, &lt;b&gt;An&lt;/b&gt;', $home);
+        self::assertStringContainsString('Sinh viên', $home);
+        self::assertStringNotContainsString('mật khẩu tạm', $this->send('GET', '/change-password')->body);
+    }
+
+    private function addUser(string $role, bool $mustChange = false, string $name = 'Test'): int
     {
         $companyId = null;
         if ($role === User::COMPANY_SUPERVISOR) {
@@ -233,7 +255,7 @@ final class AuthTest extends TestCase
             'INSERT INTO users (role, company_id, full_name, email, password_hash, must_change_password, created_at)
              VALUES (?, ?, ?, ?, ?, ?, ?)'
         )->execute([
-            $role, $companyId, 'Test', 'auth-test@example.test',
+            $role, $companyId, $name, 'auth-test@example.test',
             // The lowest cost keeps the tests fast.
             password_hash(self::PASSWORD, PASSWORD_BCRYPT, ['cost' => 4]), (int) $mustChange, '2027-01-05 08:00:00',
         ]);
