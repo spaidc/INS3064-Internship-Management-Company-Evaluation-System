@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace App\Core;
 
 use App\Core\Exceptions\HttpException;
+use App\Core\Exceptions\RedirectException;
+use App\Middleware\AuthMiddleware;
 use App\Middleware\CsrfMiddleware;
+use App\Middleware\RoleMiddleware;
 use Throwable;
 
 /** One request from start to end: find the route, run the checks, call the controller, turn errors into answers. */
 final class App
 {
-    /** Checked in this order before every controller. M1-04 adds login and role in front. */
-    private const MIDDLEWARE = [CsrfMiddleware::class];
+    /** Checked in this order before every controller. */
+    private const MIDDLEWARE = [AuthMiddleware::class, RoleMiddleware::class, CsrfMiddleware::class];
 
     public function __construct(private readonly Router $router)
     {
@@ -35,6 +38,7 @@ final class App
 
     public function handle(Request $request): Response
     {
+        Auth::reset();
         try {
             $route = $this->router->match($request->method, $request->path);
             foreach (self::MIDDLEWARE as $middleware) {
@@ -51,6 +55,9 @@ final class App
     /** An HttpException is meant for the user. Anything else is logged, and the user sees no details. */
     private static function failure(Request $request, Throwable $e): Response
     {
+        if ($e instanceof RedirectException && !$request->isApi()) {
+            return Response::redirect($e->path);
+        }
         if ($e instanceof HttpException) {
             [$status, $message, $errors] = [$e->status, $e->getMessage(), $e->errors];
         } else {

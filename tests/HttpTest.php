@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Core\App;
+use App\Core\Auth;
 use App\Core\Csrf;
 use App\Core\Exceptions\HttpException;
 use App\Core\Request;
@@ -29,12 +30,14 @@ final class HttpTest extends TestCase
     protected function setUp(): void
     {
         $this->router = new Router();
+        Auth::actAs(new User(id: 1, role: User::ADMIN, fullName: 'Admin', email: 'admin@example.test'));
         $this->log = (string) tempnam(sys_get_temp_dir(), 'log');
         $this->oldLog = (string) ini_set('error_log', $this->log);
     }
 
     protected function tearDown(): void
     {
+        Auth::actAs(null);
         ini_set('error_log', $this->oldLog);
         unlink($this->log);
     }

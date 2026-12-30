@@ -9,6 +9,9 @@ use App\Core\Router;
 // See app/Core/Router.php for examples.
 return static function (Router $router): void {
     // ===== M1 START: auth, users, students, programs, companies, proposals =====
+    $router->post('/api/auth/login', [App\Controllers\Api\AuthController::class, 'login'], Router::PUBLIC);
+    $router->post('/api/auth/logout', [App\Controllers\Api\AuthController::class, 'logout'], Router::OWN_ACCOUNT);
+    $router->post('/api/auth/change-password', [App\Controllers\Api\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
 
     // ===== M1 END =====
 

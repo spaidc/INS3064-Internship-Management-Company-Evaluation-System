@@ -19,8 +19,7 @@ use LogicException;
  *
  *   public function update(Request $request, int $id): Response
  *
- * The roles are required, so nobody can forget them. AuthMiddleware and RoleMiddleware
- * check them from M1-04 on.
+ * The roles are required, so nobody can forget them. AuthMiddleware and RoleMiddleware check them.
  */
 final class Router
 {
@@ -29,6 +28,9 @@ final class Router
 
     /** Every logged-in user, whatever the role. */
     public const LOGGED_IN = ['LOGGED_IN'];
+
+    /** Like LOGGED_IN, but also open while a new account must still change its password. */
+    public const OWN_ACCOUNT = ['OWN_ACCOUNT'];
 
     private const ROLES = [User::ADMIN, User::STUDENT, User::LECTURER, User::COMPANY_SUPERVISOR];
 
@@ -91,7 +93,7 @@ final class Router
      */
     private function add(string $method, string $path, array $action, array $roles): void
     {
-        $known = $roles === self::PUBLIC || $roles === self::LOGGED_IN
+        $known = $roles === self::PUBLIC || $roles === self::LOGGED_IN || $roles === self::OWN_ACCOUNT
             || ($roles !== [] && array_diff($roles, self::ROLES) === []);
         if (!$known) {
             throw new InvalidArgumentException("Wrong roles for $method $path.");
