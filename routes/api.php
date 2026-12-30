@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Controllers\Api\PositionController;
 use App\Core\Router;
+use App\Models\User;
 
 // API routes: every path starts with /api and returns JSON (spec 8.4).
 // Edit only inside your own block, so that merges do not conflict.
@@ -14,7 +16,11 @@ return static function (Router $router): void {
 
 
     // ===== M2 START: positions, quotas, applications, assignments =====
-
+    $router->get('/api/positions', [PositionController::class, 'index'], [User::ADMIN, User::STUDENT]);
+    $router->get('/api/positions/{id}', [PositionController::class, 'show'], [User::ADMIN, User::STUDENT]);
+    $router->post('/api/positions', [PositionController::class, 'store'], [User::ADMIN]);
+    $router->put('/api/positions/{id}', [PositionController::class, 'update'], [User::ADMIN]);
+    $router->delete('/api/positions/{id}', [PositionController::class, 'destroy'], [User::ADMIN]);
     // ===== M2 END =====
 
 

@@ -71,7 +71,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M2-01 | schema.sql: 18 tables, 32 foreign keys | Sun 27 Dec | | `DONE` | Sun 27 Dec | |
 | M2-02 | CHECK, UNIQUE, indexes, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | |
 | M2-03 | Constraint and lock tests | Tue 29 Dec | | `DONE` | Mon 28 Dec | For M1-10: lock the quota before inserting the position |
-| M2-04 | Positions API | Wed 30 Dec | | `TODO` | | |
+| M2-04 | Positions API | Wed 30 Dec | | `DONE` | Wed 30 Dec | Lists return `items`, `page`, `per_page`, `total`; roles are enforced from M1-04 on |
 | M2-05 | Position screens | Thu 31 Dec | | `TODO` | | |
 | M2-06 | Company quotas, findForUser | Fri 1 Jan | PR | `TODO` | | |
 | M2-07 | Submit and register: all checks | Sat 2 Jan | | `TODO` | | |

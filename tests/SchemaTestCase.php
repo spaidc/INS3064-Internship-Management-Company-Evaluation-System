@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
  */
 abstract class SchemaTestCase extends TestCase
 {
-    private const DATABASE = 'ims_m2_schema_test';
+    protected const DATABASE = 'ims_m2_schema_test';
 
     protected static mysqli $db;
 
