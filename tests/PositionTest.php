@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Core\App;
+use App\Core\Auth;
 use App\Core\Clock;
 use App\Core\Csrf;
 use App\Core\Database;
@@ -15,7 +16,7 @@ use App\Core\Router;
 use App\Models\User;
 use App\Services\PositionService;
 
-/** The positions API on the real schema (FR-06, FR-07, FR-26, BR-13). Auth is the Admin stub until M1-04. */
+/** The positions API on the real schema (FR-06, FR-07, FR-26, BR-13). */
 final class PositionTest extends SchemaTestCase
 {
     private const INPUT = [
@@ -44,6 +45,7 @@ final class PositionTest extends SchemaTestCase
     protected function setUp(): void
     {
         Clock::fix('2027-01-10 08:00:00');
+        self::actAs(User::ADMIN);
         self::$db->query('SET foreign_key_checks = 0');
         foreach (self::column('SHOW TABLES') as $table) {
             self::$db->query("DELETE FROM $table");
@@ -62,6 +64,7 @@ final class PositionTest extends SchemaTestCase
     protected function tearDown(): void
     {
         Clock::fix(null);
+        Auth::actAs(null);
     }
 
     public function testCreateReadUpdateDelete(): void
@@ -223,10 +226,39 @@ final class PositionTest extends SchemaTestCase
         self::assertSame(0, $service->search($student, [])['total']);
     }
 
+    /** BR-12: only Admin changes positions, only Admin and students read them. */
+    public function testRoles(): void
+    {
+        foreach ([
+            [User::ADMIN, 200, 201],
+            [User::STUDENT, 200, 403],
+            [User::LECTURER, 403, 403],
+            [User::COMPANY_SUPERVISOR, 403, 403],
+            [null, 401, 401],
+        ] as [$role, $read, $write]) {
+            $role === null ? Auth::actAs(null) : self::actAs($role);
+            $case = $role ?? 'nobody';
+            self::assertSame($read, $this->send('GET', '/api/positions')->status, $case);
+            self::assertSame($read, $this->send('GET', '/api/positions/1')->status, $case);
+            self::assertSame($write, $this->send('POST', '/api/positions', self::INPUT)->status, $case);
+            if ($role !== User::ADMIN) {
+                self::assertSame($write, $this->send('PUT', '/api/positions/1', self::INPUT)->status, $case);
+                self::assertSame($write, $this->send('DELETE', '/api/positions/1')->status, $case);
+            }
+        }
+        // Position 1 and the one Admin created.
+        self::assertCount(2, self::column('SELECT position_id FROM internship_positions'));
+    }
+
     /** @param array<string, mixed> $changes */
     private function create(array $changes): int
     {
         return $this->send('POST', '/api/positions', $changes + self::INPUT)->payload['data']['position_id'];
+    }
+
+    private static function actAs(string $role): void
+    {
+        Auth::actAs(new User(1, $role, 'U', 'u@example.test', $role === User::COMPANY_SUPERVISOR ? 1 : null));
     }
 
     /**
