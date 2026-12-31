@@ -96,7 +96,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M3-02 | Stubs and event classes | Mon 28 Dec | PR | `DONE` | Mon 28 Dec | 3 stubs + 11 event classes (G0) |
 | M3-03 | Seed part 1, reset-demo script | Tue 29 Dec | PR | `DONE` | Tue 29 Dec | `database/seed.sql` part 1 + `bin/reset-demo.php` |
 | M3-04 | JournalCalendar with unit tests | Wed 30 Dec | | `DONE` | Tue 29 Dec | `JournalCalendar` + 15 unit tests |
-| M3-05 | Event dispatcher, notifications, bell | Thu 31 Dec | | `TODO` | | |
+| M3-05 | Event dispatcher, notifications, bell | Thu 31 Dec | | `DONE` | Thu 31 Dec | Dispatcher, listener, API, inbox & bell JS |
 | M3-06 | Seed part 2: all demo cases | Fri 1 Jan | PR | `TODO` | | |
 | M3-07 | Journals: timeline, draft, submit | Sat 2 Jan | | `TODO` | | |
 | M3-08 | Lecturer review and feedback history | Sun 3 Jan | | `TODO` | | |
