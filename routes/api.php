@@ -22,6 +22,12 @@ return static function (Router $router): void {
     $router->put('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'update'], [User::ADMIN]);
     $router->delete('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'destroy'], [User::ADMIN]);
 
+    $router->get('/api/companies', [App\Controllers\Api\CompanyController::class, 'index'], [User::ADMIN]);
+    $router->get('/api/companies/{id}', [App\Controllers\Api\CompanyController::class, 'show'], [User::ADMIN]);
+    $router->post('/api/companies', [App\Controllers\Api\CompanyController::class, 'store'], [User::ADMIN]);
+    $router->put('/api/companies/{id}', [App\Controllers\Api\CompanyController::class, 'update'], [User::ADMIN]);
+    $router->delete('/api/companies/{id}', [App\Controllers\Api\CompanyController::class, 'destroy'], [User::ADMIN]);
+
     // ===== M1 END =====
 
 

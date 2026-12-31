@@ -51,7 +51,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M1-05 | Program CRUD (the example) | Thu 31 Dec | PR | `DONE` | Thu 31 Dec | Copy it for your lists: `Program*` classes, `master/programs.php`, `modules/programs.js`. New repositories can use `Database::query()` |
 | M1-06 | User accounts | Fri 1 Jan | | `TODO` | | |
 | M1-07 | Student profiles | Sat 2 Jan | | `TODO` | | |
-| M1-08 | Companies | Sun 3 Jan | | `TODO` | | |
+| M1-08 | Companies | Sun 3 Jan | | `DONE` | Thu 31 Dec | Done early, with its own PR, because M2-05 needs `GET /api/companies`. `/companies/{id}` is the page for M2's quota panel |
 | M1-09 | Proposals: send, withdraw, reject, request info | Mon 4 Jan | PR | `TODO` | | |
 | M1-10 | Approve a proposal in one transaction | Tue 5 Jan | | `TODO` | | |
 | M1-11 | Proposal review queue and approval form | Wed 6 Jan | PR | `TODO` | | |
