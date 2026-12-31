@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Controllers\Api\ApplicationController;
 use App\Controllers\Api\PositionController;
 use App\Controllers\Api\QuotaController;
 use App\Core\Router;
@@ -31,6 +32,10 @@ return static function (Router $router): void {
     $router->post('/api/quotas', [QuotaController::class, 'store'], [User::ADMIN]);
     $router->put('/api/quotas/{companyId}/{semesterId}', [QuotaController::class, 'update'], [User::ADMIN]);
     $router->delete('/api/quotas/{companyId}/{semesterId}', [QuotaController::class, 'destroy'], [User::ADMIN]);
+
+    $router->get('/api/applications', [ApplicationController::class, 'index'], [User::ADMIN, User::STUDENT]);
+    $router->get('/api/applications/{id}', [ApplicationController::class, 'show'], [User::ADMIN, User::STUDENT]);
+    $router->post('/api/applications', [ApplicationController::class, 'store'], [User::ADMIN, User::STUDENT]);
     // ===== M2 END =====
 
 

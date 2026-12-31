@@ -74,7 +74,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M2-04 | Positions API | Wed 30 Dec | | `DONE` | Wed 30 Dec | Lists return `items`, `page`, `per_page`, `total`; roles are enforced from M1-04 on |
 | M2-05 | Position screens | Thu 31 Dec | | `BLOCKED` | | Waiting for M4-03 (layout) and M4-04 (`DataTable`, `FormHelper`) |
 | M2-06 | Company quotas, findForUser | Fri 1 Jan | PR | `DONE` | Wed 30 Dec | API at `/api/quotas/{companyId}/{semesterId}`; the quota panel waits for the company page (M1-08) |
-| M2-07 | Submit and register: all checks | Sat 2 Jan | | `TODO` | | |
+| M2-07 | Submit and register: all checks | Sat 2 Jan | | `DONE` | Wed 30 Dec | `ApplicationService` submit/register/`createApproved` + API `POST/GET /api/applications`; checks BR-01, 02, 04, 13, 14, 24 and quota (FR-08); FOR UPDATE in lock order 5.4. Approve/reject stay in M2-08 |
 | M2-08 | Withdraw, approve and reject with locks | Sun 3 Jan | | `TODO` | | |
 | M2-09 | Application screens | Mon 4 Jan | PR | `TODO` | | |
 | M2-10 | Create an assignment | Tue 5 Jan | | `TODO` | | |
