@@ -13,6 +13,7 @@ return static function (Router $router): void {
     $router->get('/', [HomeController::class, 'index'], Router::LOGGED_IN);
     $router->get('/login', [App\Controllers\Web\AuthController::class, 'login'], Router::PUBLIC);
     $router->get('/change-password', [App\Controllers\Web\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
+    $router->get('/programs', [App\Controllers\Web\ProgramController::class, 'index'], [App\Models\User::ADMIN]);
     // ===== M1 END =====
 
 

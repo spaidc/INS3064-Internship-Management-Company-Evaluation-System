@@ -48,7 +48,9 @@ final class ProgramTest extends SchemaTestCase
         ]);
         self::actAs(User::ADMIN);
         $this->router = new Router();
-        (require dirname(__DIR__) . '/routes/api.php')($this->router);
+        foreach (['web', 'api'] as $file) {
+            (require dirname(__DIR__) . "/routes/$file.php")($this->router);
+        }
     }
 
     protected function tearDown(): void
@@ -158,6 +160,15 @@ final class ProgramTest extends SchemaTestCase
         foreach ([['page' => '0'], ['per_page' => '101'], ['is_active' => 'yes']] as $query) {
             self::assertSame(422, $this->send('GET', '/api/programs', query: $query)->status);
         }
+    }
+
+    public function testThePageIsForAdmin(): void
+    {
+        $page = $this->send('GET', '/programs');
+        self::assertSame(200, $page->status);
+        self::assertStringContainsString('/assets/js/modules/programs.js', $page->body);
+        self::actAs(User::STUDENT);
+        self::assertSame(403, $this->send('GET', '/programs')->status);
     }
 
     public function testRoles(): void
