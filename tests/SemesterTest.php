@@ -200,6 +200,52 @@ final class SemesterTest extends SchemaTestCase
         self::assertObjectHasProperty('status', $closedRefused->payload['errors']);
     }
 
+    /** Section 9, gap 4: closing is blocked while students are still ACTIVE in the semester. */
+    public function testClosingBlockedWhileActiveAssignmentsExist(): void
+    {
+        $activeRes = $this->send('GET', '/api/semesters/1/active-assignments');
+        self::assertSame(200, $activeRes->status, $activeRes->body);
+        self::assertSame(1, $activeRes->payload['data']['count']);
+        self::assertSame(1, $activeRes->payload['data']['items'][0]['assignment_id']);
+        self::assertSame('SV2', $activeRes->payload['data']['items'][0]['student_code']);
+
+        // Non-admin roles cannot read the admin closing checklist endpoint
+        foreach ([User::STUDENT, User::LECTURER, User::COMPANY_SUPERVISOR] as $role) {
+            self::actAs($role);
+            self::assertSame(403, $this->send('GET', '/api/semesters/1/active-assignments')->status, $role);
+        }
+        self::actAs(User::ADMIN);
+
+        $blocked = $this->send('PUT', '/api/semesters/1', ['status' => 'CLOSED'] + self::INPUT);
+        self::assertSame(409, $blocked->status, $blocked->body);
+        self::assertSame('ACTIVE_ASSIGNMENTS', $blocked->payload['errors']->status);
+        self::assertStringContainsString('SV2', $blocked->payload['message']);
+
+        // Once all assignments leave ACTIVE, closing succeeds
+        self::$db->query("UPDATE internship_assignments SET status = 'COMPLETED' WHERE assignment_id = 1");
+        $closed = $this->send('PUT', '/api/semesters/1', ['status' => 'CLOSED'] + self::INPUT);
+        self::assertSame(200, $closed->status, $closed->body);
+        self::assertSame('CLOSED', $closed->payload['data']['status']);
+    }
+
+    public function testSemestersWebRoute(): void
+    {
+        $webRouter = new Router();
+        (require dirname(__DIR__) . '/routes/web.php')($webRouter);
+
+        self::actAs(User::ADMIN);
+        $page = (new App($webRouter))->handle(new Request('GET', '/semesters'));
+        self::assertSame(200, $page->status);
+        self::assertStringContainsString('semesters.js', $page->body);
+
+        self::actAs(User::STUDENT);
+        self::assertSame(403, (new App($webRouter))->handle(new Request('GET', '/semesters'))->status);
+
+        Auth::actAs(null);
+        $guest = (new App($webRouter))->handle(new Request('GET', '/semesters'));
+        self::assertSame(302, $guest->status);
+    }
+
     public function testFiltersPagingAndPhase(): void
     {
         $draft = $this->send('POST', '/api/semesters', [

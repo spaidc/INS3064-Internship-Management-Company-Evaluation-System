@@ -48,6 +48,11 @@ final class SemesterController
         return Response::ok(null, 'Đã xóa kỳ thực tập.');
     }
 
+    public function activeAssignments(Request $request, int $id): Response
+    {
+        return Response::ok((new SemesterService())->activeAssignments($id));
+    }
+
     private static function user(): User
     {
         return Auth::user() ?? throw new HttpException(401, 'Vui lòng đăng nhập.');

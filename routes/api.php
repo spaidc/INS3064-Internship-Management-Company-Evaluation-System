@@ -49,6 +49,7 @@ return static function (Router $router): void {
     // ===== M4 START: semesters, company-evaluations, lecturer-evaluations, final-grades, dashboard, reports =====
     $router->get('/api/semesters', [SemesterController::class, 'index'], Router::LOGGED_IN);
     $router->get('/api/semesters/{id}', [SemesterController::class, 'show'], Router::LOGGED_IN);
+    $router->get('/api/semesters/{id}/active-assignments', [SemesterController::class, 'activeAssignments'], [User::ADMIN]);
     $router->post('/api/semesters', [SemesterController::class, 'store'], [User::ADMIN]);
     $router->put('/api/semesters/{id}', [SemesterController::class, 'update'], [User::ADMIN]);
     $router->delete('/api/semesters/{id}', [SemesterController::class, 'destroy'], [User::ADMIN]);

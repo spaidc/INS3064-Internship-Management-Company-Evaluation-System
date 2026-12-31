@@ -134,6 +134,28 @@ final class SemesterService
             $old = $this->semesters->lock($id) ?? throw self::notFound();
             self::checkStatusTransition((string) $old['status'], (string) $data['status']);
 
+            if ($old['status'] !== 'CLOSED' && $data['status'] === 'CLOSED') {
+                $active = $this->semesters->activeAssignments($id);
+                if ($active !== []) {
+                    $summary = implode('; ', array_map(
+                        static fn (array $row): string => sprintf(
+                            '#%d %s (%s - %s)',
+                            (int) $row['assignment_id'],
+                            (string) $row['student_name'],
+                            (string) $row['student_code'],
+                            (string) $row['company_name']
+                        ),
+                        $active
+                    ));
+                    throw new HttpException(
+                        409,
+                        'Không thể đóng kỳ thực tập vì vẫn còn ' . count($active)
+                        . ' phân công đang thực tập chưa hoàn thành: ' . $summary . '.',
+                        ['status' => 'ACTIVE_ASSIGNMENTS']
+                    );
+                }
+            }
+
             try {
                 $this->semesters->update($id, $data);
             } catch (PDOException $e) {
@@ -151,6 +173,23 @@ final class SemesterService
         $updated = $this->semesters->find($id) ?? throw self::notFound();
 
         return self::enrich($updated, Clock::now());
+    }
+
+    /**
+     * Lists unfinished (ACTIVE) assignments blocking a semester from closing (section 9, gap 4).
+     *
+     * @return array{semester_id: int, count: int, items: list<array<string, mixed>>}
+     */
+    public function activeAssignments(int $id): array
+    {
+        $this->semesters->find($id) ?? throw self::notFound();
+        $items = $this->semesters->activeAssignments($id);
+
+        return [
+            'semester_id' => $id,
+            'count' => count($items),
+            'items' => $items,
+        ];
     }
 
     /** Deletes an unused DRAFT/ACTIVE semester; CLOSED or referenced semesters return 409. */

@@ -156,6 +156,48 @@ final class SemesterRepository
     }
 
     /**
+     * Lists unfinished (ACTIVE) assignments belonging to this semester (section 9, gap 4).
+     *
+     * @return list<array{
+     *     assignment_id: int,
+     *     student_id: int,
+     *     student_code: string,
+     *     student_name: string,
+     *     company_name: string,
+     *     position_title: string,
+     *     status: string
+     * }>
+     */
+    public function activeAssignments(int $semesterId): array
+    {
+        $rows = $this->run(
+            "SELECT a.assignment_id,
+                    ap.student_id,
+                    sp.student_code,
+                    u.full_name AS student_name,
+                    c.company_name,
+                    p.title AS position_title,
+                    a.status
+             FROM internship_assignments a
+             JOIN internship_applications ap ON ap.application_id = a.application_id
+             JOIN internship_positions p ON p.position_id = ap.position_id
+             JOIN companies c ON c.company_id = p.company_id
+             JOIN users u ON u.user_id = ap.student_id
+             JOIN student_profiles sp ON sp.student_id = ap.student_id
+             WHERE p.semester_id = ? AND a.status = 'ACTIVE'
+             ORDER BY sp.student_code ASC, a.assignment_id ASC",
+            [$semesterId]
+        )->fetchAll();
+
+        return array_map(static function (array $row): array {
+            $row['assignment_id'] = (int) $row['assignment_id'];
+            $row['student_id'] = (int) $row['student_id'];
+
+            return $row;
+        }, $rows);
+    }
+
+    /**
      * @param array<string, mixed> $row
      * @return array<string, mixed>
      */
