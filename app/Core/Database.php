@@ -7,6 +7,7 @@ namespace App\Core;
 use LogicException;
 use PDO;
 use PDOException;
+use PDOStatement;
 use Throwable;
 
 /**
@@ -16,6 +17,7 @@ use Throwable;
 final class Database
 {
     private const DEADLOCK = 1213;
+    private const DUPLICATE_KEY = 1062;
 
     private static ?self $instance = null;
 
@@ -66,6 +68,32 @@ final class Database
     public function pdo(): PDO
     {
         return $this->pdo;
+    }
+
+    /**
+     * Runs one prepared statement. For repositories only:
+     *
+     *   $db->query('SELECT * FROM companies WHERE status = ? LIMIT ?', ['ACTIVE', 20])->fetchAll();
+     *
+     * @param list<int|string|bool|null> $values one for each "?"; never put a value in $sql itself
+     */
+    public function query(string $sql, array $values = []): PDOStatement
+    {
+        $statement = $this->pdo->prepare($sql);
+        foreach ($values as $i => $value) {
+            // LIMIT needs a real number, and execute($values) would send text. BOOLEAN columns hold 0 or 1.
+            $value = is_bool($value) ? (int) $value : $value;
+            $statement->bindValue($i + 1, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+        }
+        $statement->execute();
+
+        return $statement;
+    }
+
+    /** True if a UNIQUE key refused the row, for example a program code that is already used. */
+    public static function isDuplicate(PDOException $e): bool
+    {
+        return ($e->errorInfo[1] ?? null) === self::DUPLICATE_KEY;
     }
 
     /**
