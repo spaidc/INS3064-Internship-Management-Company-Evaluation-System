@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+  <defs>
+    <linearGradient id="bgWash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="42%" stop-color="#FFFFFF"/>
+      <stop offset="74%" stop-color="#F2F6FF"/>
+      <stop offset="100%" stop-color="#E6EEFF"/>
+    </linearGradient>
+    <linearGradient id="glassBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="glassLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8EEF8"/>
+    </linearGradient>
+    <linearGradient id="wallSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E3A8A" flood-opacity="0.10"/>
+    </filter>
+    <pattern id="isoGrid" width="48" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 14 L24 0 L48 14 L24 28 Z" fill="none" stroke="#CBD5E1" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Bright canvas -->
+  <rect width="960" height="360" fill="url(#bgWash)"/>
+  <rect x="380" y="0" width="580" height="360" fill="url(#isoGrid)" opacity="0.7"/>
+
+  <!-- Soft ambient blue glow -->
+  <ellipse cx="735" cy="210" rx="220" ry="115" fill="#3B82F6" opacity="0.09"/>
+
+  <!-- Isometric platform base -->
+  <g filter="url(#softShadow)">
+    <polygon points="480,248 708,128 910,234 682,354" fill="#FFFFFF" stroke="#DCE5F4" stroke-width="1.2"/>
+    <polygon points="480,248 682,354 682,360 480,254" fill="#E2E8F0"/>
+    <polygon points="682,354 910,234 910,240 682,360" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Optical pathway lines -->
+  <path d="M555 245 L685 178 L792 232" stroke="#2563EB" stroke-width="1.8" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+  <circle cx="555" cy="245" r="4" fill="#2563EB"/>
+  <circle cx="792" cy="232" r="4" fill="#2563EB"/>
+
+  <!-- Left white campus building -->
+  <g filter="url(#softShadow)">
+    <polygon points="552,188 614,155 668,183 606,216" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <polygon points="552,188 606,216 606,272 552,244" fill="url(#wallLight)" stroke="#DCE5F4"/>
+    <polygon points="606,216 668,183 668,239 606,272" fill="url(#wallSide)" stroke="#CBD5E1"/>
+    <!-- Windows -->
+    <path d="M562 204 L596 222 M562 218 L596 236 M562 232 L596 250" stroke="#2563EB" stroke-width="3.2" stroke-opacity="0.65" stroke-linecap="round"/>
+  </g>
+
+  <!-- Central translucent Cobalt glass coordination atrium -->
+  <g filter="url(#softShadow)">
+    <polygon points="668,108 742,69 808,104 734,143" fill="#EFF6FF" stroke="#FFFFFF" stroke-width="1.4"/>
+    <polygon points="668,108 734,143 734,262 668,227" fill="url(#glassBlue)" stroke="#93C5FD" stroke-width="1"/>
+    <polygon points="734,143 808,104 808,223 734,262" fill="#1D4ED8" fill-opacity="0.68" stroke="#60A5FA" stroke-width="0.9"/>
+    <!-- Architectural mullions -->
+    <path d="M684 117 L684 235 M701 126 L701 244 M718 135 L718 253" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+    <path d="M752 134 L752 252 M771 124 L771 242 M790 114 L790 232" stroke="#DBEAFE" stroke-opacity="0.38" stroke-width="1"/>
+    <path d="M668 148 L734 183 L808 144 M668 188 L734 223 L808 184" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+    <!-- Rooftop frosted skylight -->
+    <polygon points="700,104 739,83 774,102 735,123" fill="#FFFFFF" fill-opacity="0.72" stroke="#BFDBFE"/>
+  </g>
+
+  <!-- Right partner office block -->
+  <g filter="url(#softShadow)">
+    <polygon points="784,182 838,154 892,182 838,210" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <polygon points="784,182 838,210 838,268 784,240" fill="url(#wallLight)" stroke="#DCE5F4"/>
+    <polygon points="838,210 892,182 892,240 838,268" fill="#DCE5F4" stroke="#CBD5E1"/>
+    <rect x="796" y="202" width="12" height="10" transform="skewY(27)" fill="#2563EB" fill-opacity="0.58" rx="1"/>
+    <rect x="814" y="202" width="12" height="10" transform="skewY(27)" fill="#3B82F6" fill-opacity="0.42" rx="1"/>
+  </g>
+
+  <!-- Floating frosted glass analytics board -->
+  <g filter="url(#softShadow)">
+    <polygon points="502,102 642,29 642,134 502,207" fill="url(#glassLight)" stroke="#FFFFFF" stroke-width="1.6"/>
+    <!-- Abstract dashboard bar columns (no text) -->
+    <path d="M524 166 L524 140 M542 157 L542 114 M560 147 L560 124 M578 138 L578 92 M596 128 L596 104 M614 119 L614 78" stroke="#2563EB" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+    <path d="M522 104 L574 77" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M522 116 L556 98" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Minimal geometric blue-tinted trees -->
+  <g>
+    <circle cx="534" cy="250" r="11" fill="#3B82F6" fill-opacity="0.32"/>
+    <circle cx="534" cy="245" r="8" fill="#2563EB" fill-opacity="0.52"/>
+    <rect x="533" y="253" width="2" height="9" fill="#94A3B8"/>
+
+    <circle cx="878" cy="246" r="10" fill="#60A5FA" fill-opacity="0.36"/>
+    <circle cx="878" cy="241" r="7" fill="#2563EB" fill-opacity="0.55"/>
+    <rect x="877" y="249" width="2" height="8" fill="#94A3B8"/>
+
+    <circle cx="716" cy="296" r="12" fill="#3B82F6" fill-opacity="0.28"/>
+    <circle cx="716" cy="290" r="8.5" fill="#2563EB" fill-opacity="0.48"/>
+    <rect x="715" y="299" width="2" height="9" fill="#94A3B8"/>
+  </g>
+
+  <!-- Tiny floating accent nodes -->
+  <rect x="650" y="66" width="12" height="12" rx="3" fill="#2563EB" opacity="0.8" transform="rotate(-18 656 72)"/>
+  <circle cx="842" cy="96" r="6" fill="#60A5FA" opacity="0.55"/>
+  <circle cx="868" cy="120" r="3.5" fill="#2563EB" opacity="0.72"/>
+
+  <!-- Smooth left fade to pure white -->
+  <rect width="960" height="360" fill="url(#leftFade)"/>
+</svg>

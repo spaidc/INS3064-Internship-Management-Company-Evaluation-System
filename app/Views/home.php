@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Quản lý thực tập</title>
-</head>
-<body>
-    <h1>Quản lý thực tập</h1>
-    <p>Cài đặt thành công.</p>
-</body>
-</html>
+<?php
+
+use App\Core\View;
+
+?>
+<div class="app-page-header">
+    <div>
+        <h1>Xin chào, <?= View::e($user->fullName) ?></h1>
+        <p>Trang tổng quan đang được xây dựng. Hãy chọn một mục trong menu.</p>
+    </div>
+</div>

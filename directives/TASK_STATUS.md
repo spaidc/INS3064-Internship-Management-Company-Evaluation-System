@@ -47,8 +47,8 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M1-01 | Project skeleton, Composer, install steps | Sun 27 Dec | PR | `DONE` | Sun 27 Dec | Lecturer questions sent |
 | M1-02 | Database, Clock, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | `Auth::user` and `withdrawOpen` are stubs |
 | M1-03 | Router, response, CSRF, validator | Tue 29 Dec | PR | `DONE` | Mon 28 Dec | Route roles are checked from M1-04 on |
-| M1-04 | Login, change password, permission check | Wed 30 Dec | PR | `TODO` | | |
-| M1-05 | Program CRUD (the example) | Thu 31 Dec | PR | `TODO` | | |
+| M1-04 | Login, change password, permission check | Wed 30 Dec | PR | `DONE` | Wed 30 Dec | Tests set the user with `Auth::actAs()`; `/` is a simple page until M4-09 |
+| M1-05 | Program CRUD (the example) | Thu 31 Dec | PR | `DONE` | Thu 31 Dec | Copy it for your lists: `Program*` classes, `master/programs.php`, `modules/programs.js`. New repositories can use `Database::query()` |
 | M1-06 | User accounts | Fri 1 Jan | | `TODO` | | |
 | M1-07 | Student profiles | Sat 2 Jan | | `TODO` | | |
 | M1-08 | Companies | Sun 3 Jan | | `TODO` | | |
@@ -70,10 +70,10 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | --- | --- | --- | --- | --- | --- | --- |
 | M2-01 | schema.sql: 18 tables, 32 foreign keys | Sun 27 Dec | | `DONE` | Sun 27 Dec | |
 | M2-02 | CHECK, UNIQUE, indexes, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | |
-| M2-03 | Constraint and lock tests | Tue 29 Dec | | `TODO` | | |
-| M2-04 | Positions API | Wed 30 Dec | | `TODO` | | |
-| M2-05 | Position screens | Thu 31 Dec | | `TODO` | | |
-| M2-06 | Company quotas, findForUser | Fri 1 Jan | PR | `TODO` | | |
+| M2-03 | Constraint and lock tests | Tue 29 Dec | | `DONE` | Mon 28 Dec | For M1-10: lock the quota before inserting the position |
+| M2-04 | Positions API | Wed 30 Dec | | `DONE` | Wed 30 Dec | Lists return `items`, `page`, `per_page`, `total`; roles are enforced from M1-04 on |
+| M2-05 | Position screens | Thu 31 Dec | | `BLOCKED` | | Waiting for M4-03 (layout) and M4-04 (`DataTable`, `FormHelper`) |
+| M2-06 | Company quotas, findForUser | Fri 1 Jan | PR | `DONE` | Wed 30 Dec | API at `/api/quotas/{companyId}/{semesterId}`; the quota panel waits for the company page (M1-08) |
 | M2-07 | Submit and register: all checks | Sat 2 Jan | | `TODO` | | |
 | M2-08 | Withdraw, approve and reject with locks | Sun 3 Jan | | `TODO` | | |
 | M2-09 | Application screens | Mon 4 Jan | PR | `TODO` | | |
@@ -116,10 +116,10 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 
 | ID | Task | Due | PR | Status | Done on | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| M4-01 | Colours, font, 3 wireframes | Sun 27 Dec | | `TODO` | | |
-| M4-02 | 3 more wireframes, stubs | Mon 28 Dec | PR | `TODO` | | |
-| M4-03 | Layout, menus, badges, local assets | Tue 29 Dec | | `TODO` | | |
-| M4-04 | api.js, DataTable, FormHelper | Wed 30 Dec | PR | `TODO` | | |
+| M4-01 | Colours, font, 3 wireframes | Sun 27 Dec | | `DONE` | Tue 29 Dec | |
+| M4-02 | 3 more wireframes, stubs | Mon 28 Dec | PR | `DONE` | Tue 29 Dec | |
+| M4-03 | Layout, menus, badges, local assets | Tue 29 Dec | | `DONE` | Wed 30 Dec | |
+| M4-04 | api.js, DataTable, FormHelper | Wed 30 Dec | PR | `DONE` | Wed 30 Dec | Api (CSRF + 401 redirect), FormHelper (422 field errors + anti double-click), DataTable (FR-26: q/page/per_page) |
 | M4-05 | Semesters API | Thu 31 Dec | | `TODO` | | |
 | M4-06 | Semester screen, closing check | Fri 1 Jan | PR | `TODO` | | |
 | M4-07 | Company score form | Sat 2 Jan | | `TODO` | | |
