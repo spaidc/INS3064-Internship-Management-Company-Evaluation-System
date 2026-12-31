@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use App\Controllers\Web\HomeController;
+use App\Controllers\Web\PositionController;
 use App\Core\Router;
+use App\Models\User;
 
 // Page routes: they return HTML.
 // Edit only inside your own block, so that merges do not conflict.
@@ -17,7 +19,8 @@ return static function (Router $router): void {
 
 
     // ===== M2 START: positions, quotas, applications, assignments =====
-
+    $router->get('/positions', [PositionController::class, 'index'], [User::ADMIN, User::STUDENT]);
+    $router->get('/positions/{id}', [PositionController::class, 'show'], [User::ADMIN, User::STUDENT]);
     // ===== M2 END =====
 
 
