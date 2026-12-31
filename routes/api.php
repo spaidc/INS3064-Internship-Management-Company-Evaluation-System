@@ -17,6 +17,12 @@ return static function (Router $router): void {
     $router->post('/api/auth/logout', [App\Controllers\Api\AuthController::class, 'logout'], Router::OWN_ACCOUNT);
     $router->post('/api/auth/change-password', [App\Controllers\Api\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
 
+    $router->get('/api/programs', [App\Controllers\Api\ProgramController::class, 'index'], Router::LOGGED_IN);
+    $router->get('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'show'], Router::LOGGED_IN);
+    $router->post('/api/programs', [App\Controllers\Api\ProgramController::class, 'store'], [User::ADMIN]);
+    $router->put('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'update'], [User::ADMIN]);
+    $router->delete('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'destroy'], [User::ADMIN]);
+
     // ===== M1 END =====
 
 
