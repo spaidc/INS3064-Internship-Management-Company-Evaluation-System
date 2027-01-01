@@ -742,6 +742,256 @@ textarea:focus-visible,
   font-size: var(--text-xs);
 }
 
+/* === Semesters Screen Polish (M4-06) === */
+.sem-kpi-card {
+  width: 100%;
+  min-height: 118px;
+  padding: 18px 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  color: var(--color-text);
+  font-family: inherit;
+  animation: fadeInUp var(--duration-base) var(--ease-out-expo) both;
+  transition: transform var(--duration-fast) var(--ease-spring),
+              border-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+.sem-kpi-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+.sem-kpi-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+.sem-kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.sem-kpi-card.is-active-tone::before {
+  background: radial-gradient(circle at 88% 50%, rgba(22, 163, 74, 0.11), transparent 62%);
+}
+.sem-kpi-card.is-draft-tone::before {
+  background: radial-gradient(circle at 88% 50%, rgba(37, 99, 235, 0.10), transparent 62%);
+}
+.sem-kpi-card.is-pending-tone::before {
+  background: radial-gradient(circle at 88% 50%, rgba(234, 179, 8, 0.13), transparent 62%);
+}
+.sem-kpi-card.is-closed-tone::before {
+  background: radial-gradient(circle at 88% 50%, rgba(113, 113, 122, 0.11), transparent 62%);
+}
+.sem-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+}
+.sem-kpi-card:active {
+  transform: translateY(-1px);
+}
+.sem-kpi-card.is-selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.sem-kpi-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.sem-kpi-value {
+  font-size: 30px;
+  font-weight: var(--font-bold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-top: 10px;
+}
+.sem-kpi-sub {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.35;
+}
+.sem-kpi-art {
+  position: relative;
+  z-index: 1;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 14px rgba(24, 24, 27, 0.12));
+  animation: floatSlow 5.5s ease-in-out infinite;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.sem-kpi-card:hover .sem-kpi-art {
+  transform: scale(1.07);
+}
+
+.sem-cell-nowrap {
+  white-space: nowrap;
+}
+.sem-title-col {
+  min-width: 190px;
+  max-width: 245px;
+}
+.sem-title-main {
+  font-size: 13.5px;
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  line-height: 1.35;
+}
+.sem-schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.sem-schedule-row + .sem-schedule-row {
+  margin-top: 4px;
+}
+.sem-schedule-tag {
+  display: inline-block;
+  min-width: 22px;
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  letter-spacing: 0.03em;
+  color: var(--color-text-subtle);
+}
+.sem-action-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+}
+#semester-table .app-table thead th,
+#semester-table .app-table tbody td,
+#company-eval-table .app-table thead th,
+#company-eval-table .app-table tbody td,
+#lecturer-eval-table .app-table thead th,
+#lecturer-eval-table .app-table tbody td {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* === Evaluation Screens (M4-07, M4-08) === */
+.eval-summary-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-gray-50);
+  border: 1px solid var(--color-border);
+}
+.eval-score-gauge {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  overflow: hidden;
+}
+.eval-score-gauge-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  transition: width 180ms var(--ease-out-expo), background-color 180ms ease;
+}
+.eval-score-gauge-fill[data-tone="ok"] {
+  background: var(--status-approved-dot);
+}
+.eval-score-gauge-fill[data-tone="accent"] {
+  background: var(--color-accent);
+}
+.eval-score-gauge-fill[data-tone="warn"] {
+  background: var(--status-pending-dot);
+}
+.eval-score-gauge-fill[data-tone="risk"] {
+  background: var(--status-rejected-dot);
+}
+.eval-student-col {
+  min-width: 165px;
+}
+.eval-position-col {
+  max-width: 245px;
+}
+.eval-truncate {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eval-mini-bar {
+  width: 84px;
+  margin: 4px 0 0;
+}
+.sem-phase-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: var(--font-medium);
+  color: var(--color-text-muted);
+}
+.sem-phase-pill.is-live {
+  color: var(--color-accent);
+}
+.sem-date-main {
+  font-size: 12.5px;
+  font-weight: var(--font-medium);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.sem-date-sub {
+  font-size: 11.5px;
+  color: var(--color-text-subtle);
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.sem-weight-bar {
+  width: 108px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  overflow: hidden;
+  margin: 5px 0 4px;
+}
+.sem-weight-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+.sem-metric-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.sem-metric-line + .sem-metric-line {
+  margin-top: 3px;
+}
+.sem-metric-line.is-muted {
+  color: var(--color-text-subtle);
+}
+.sem-metric-line.is-highlight {
+  color: var(--color-accent);
+  font-weight: var(--font-semibold);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1023px) {
   .app-sidebar {
@@ -837,5 +1087,35 @@ textarea:focus-visible,
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+
+  .sem-title-col {
+    min-width: 0;
+    max-width: none;
+    text-align: right;
+  }
+  .sem-weight-bar {
+    margin-left: auto;
+  }
+  .sem-metric-line,
+  .sem-schedule-row {
+    justify-content: flex-end;
+  }
+  #semester-table .app-table tbody td,
+  #company-eval-table .app-table tbody td,
+  #lecturer-eval-table .app-table tbody td {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .eval-student-col,
+  .eval-position-col,
+  .eval-truncate {
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+    text-align: right;
+  }
+  .eval-mini-bar {
+    margin-left: auto;
   }
 }

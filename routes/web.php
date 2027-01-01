@@ -15,6 +15,9 @@ return static function (Router $router): void {
     $router->get('/', [HomeController::class, 'index'], Router::LOGGED_IN);
     $router->get('/login', [App\Controllers\Web\AuthController::class, 'login'], Router::PUBLIC);
     $router->get('/change-password', [App\Controllers\Web\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
+    $router->get('/programs', [App\Controllers\Web\ProgramController::class, 'index'], [App\Models\User::ADMIN]);
+    $router->get('/companies', [App\Controllers\Web\CompanyController::class, 'index'], [App\Models\User::ADMIN]);
+    $router->get('/companies/{id}', [App\Controllers\Web\CompanyController::class, 'show'], [App\Models\User::ADMIN]);
     // ===== M1 END =====
 
 
@@ -25,11 +28,13 @@ return static function (Router $router): void {
 
 
     // ===== M3 START: my internship, journals, at-risk list, notifications =====
-
+    $router->get('/notifications', [App\Controllers\Web\NotificationController::class, 'index'], Router::LOGGED_IN);
     // ===== M3 END =====
 
 
     // ===== M4 START: dashboard, semesters, score forms, grades, reports =====
-
+    $router->get('/semesters', [App\Controllers\Web\SemesterController::class, 'index'], [App\Models\User::ADMIN]);
+    $router->get('/company-evaluations', [App\Controllers\Web\EvaluationController::class, 'company'], [App\Models\User::ADMIN, App\Models\User::COMPANY_SUPERVISOR]);
+    $router->get('/lecturer-evaluations', [App\Controllers\Web\EvaluationController::class, 'lecturer'], [App\Models\User::ADMIN, App\Models\User::LECTURER]);
     // ===== M4 END =====
 };
