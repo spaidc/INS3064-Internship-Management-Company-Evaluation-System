@@ -291,16 +291,66 @@ final class EvaluationService
     }
 
     /**
+     * Reopens a SUBMITTED evaluation back to DRAFT (Admin only, BR-09).
+     * Deletes an unpublished final_grades row for the assignment; blocks if already published.
+     *
+     * @param 'company'|'lecturer' $side
+     * @return array<string, mixed>
+     */
+    public function reopen(string $side, User $user, int $evaluationId): array
+    {
+        self::roleForSide($side);
+        Policy::authorize($user->role === User::ADMIN);
+        $now = Clock::now()->format('Y-m-d H:i:s');
+
+        Database::getInstance()->transaction(function () use ($side, $evaluationId, $now): void {
+            $old = $this->evaluations->lock($side, $evaluationId) ?? throw self::notFound();
+            if ($old['status'] !== 'SUBMITTED') {
+                throw new HttpException(
+                    409,
+                    'Chỉ mở lại được phiếu đánh giá đã gửi.',
+                    ['status' => 'NOT_SUBMITTED']
+                );
+            }
+
+            $assignmentId = (int) $old['assignment_id'];
+            if ($this->assignments->lockStatus($assignmentId) === 'CANCELLED') {
+                throw new HttpException(
+                    409,
+                    'Không thể mở lại phiếu đánh giá cho phân công đã hủy.',
+                    ['assignment_id' => 'CANCELLED']
+                );
+            }
+
+            $grade = $this->evaluations->lockFinalGrade($assignmentId);
+            if ($grade !== null && $grade['published_at'] !== null) {
+                throw new HttpException(
+                    409,
+                    'Điểm tổng kết đã công bố nên không thể mở lại phiếu đánh giá.',
+                    ['final_grade' => 'PUBLISHED']
+                );
+            }
+            if ($grade !== null) {
+                $this->evaluations->deleteFinalGrade((int) $grade['final_grade_id']);
+            }
+
+            $this->evaluations->reopen($side, $evaluationId, $now);
+        });
+
+        return $this->evaluations->find($side, $evaluationId) ?? throw self::notFound();
+    }
+
+    /**
      * Called by M2 inside the assignment-update transaction when the lecturer or
      * company supervisor changes (BR-08). Removes the previous evaluator's DRAFT
      * evaluation if one exists, while preserving any SUBMITTED evaluation.
-     *
-     * STUB until M4-08: changes nothing.
      *
      * @param 'company'|'lecturer' $side
      */
     public function evaluatorChanged(int $assignmentId, string $side): void
     {
+        self::roleForSide($side);
+        $this->evaluations->deleteDraftForAssignment($side, $assignmentId);
     }
 
     private static function roleForSide(string $side): string

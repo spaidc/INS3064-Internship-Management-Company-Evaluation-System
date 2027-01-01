@@ -123,7 +123,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M4-05 | Semesters API | Thu 31 Dec | | `DONE` | Thu 31 Dec | GET/POST/PUT/DELETE /api/semesters (FR-04, FR-20, BR-11); active-student closing block in M4-06 |
 | M4-06 | Semester screen, closing check | Fri 1 Jan | PR | `DONE` | Thu 31 Dec | /semesters screen + GET /api/semesters/{id}/active-assignments + 409 block on close (gap 4) |
 | M4-07 | Company score form | Sat 2 Jan | | `DONE` | Fri 1 Jan | /api/company-evaluations + /company-evaluations screen (FR-21, FR-23, BR-08, BR-09) |
-| M4-08 | Lecturer score form, reopen | Sun 3 Jan | | `TODO` | | |
+| M4-08 | Lecturer score form, reopen | Sun 3 Jan | | `DONE` | Fri 1 Jan | /lecturer-evaluations + Admin /evaluations reopen (clears unpublished final_grades) + real evaluatorChanged() |
 | M4-09 | Dashboard frame for each role | Mon 4 Jan | PR | `TODO` | | |
 | M4-10 | Calculate grades with unit tests | Tue 5 Jan | | `TODO` | | |
 | M4-11 | Adjust and publish grades | Wed 6 Jan | PR | `TODO` | | |

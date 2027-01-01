@@ -63,6 +63,14 @@ final class LecturerEvaluationController
         );
     }
 
+    public function reopen(Request $request, int $id): Response
+    {
+        return Response::ok(
+            (new EvaluationService())->reopen('lecturer', self::user(), $id),
+            'Đã mở lại phiếu đánh giá giảng viên để chỉnh sửa.'
+        );
+    }
+
     private static function user(): User
     {
         return Auth::user() ?? throw new HttpException(401, 'Vui lòng đăng nhập.');

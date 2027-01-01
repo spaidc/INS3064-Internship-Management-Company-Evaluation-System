@@ -882,12 +882,54 @@ textarea:focus-visible,
 #company-eval-table .app-table thead th,
 #company-eval-table .app-table tbody td,
 #lecturer-eval-table .app-table thead th,
-#lecturer-eval-table .app-table tbody td {
+#lecturer-eval-table .app-table tbody td,
+#admin-eval-table .app-table thead th,
+#admin-eval-table .app-table tbody td {
   padding-left: 12px;
   padding-right: 12px;
 }
 
 /* === Evaluation Screens (M4-07, M4-08) === */
+.eval-side-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+}
+.eval-side-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard);
+}
+.eval-side-tab:hover {
+  color: var(--color-text);
+  background: var(--color-gray-100);
+}
+.eval-side-tab.is-active {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-xs);
+}
+.eval-side-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
 .eval-summary-box {
   padding: 14px 16px;
   border-radius: var(--radius-lg);
@@ -1103,9 +1145,22 @@ textarea:focus-visible,
   }
   #semester-table .app-table tbody td,
   #company-eval-table .app-table tbody td,
-  #lecturer-eval-table .app-table tbody td {
+  #lecturer-eval-table .app-table tbody td,
+  #admin-eval-table .app-table tbody td {
     padding-left: 0;
     padding-right: 0;
+  }
+  .eval-side-tabs {
+    display: flex;
+    width: 100%;
+    border-radius: var(--radius-lg);
+  }
+  .eval-side-tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    font-size: 12.5px;
   }
   .eval-student-col,
   .eval-position-col,

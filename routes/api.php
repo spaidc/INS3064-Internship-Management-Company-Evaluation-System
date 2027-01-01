@@ -62,6 +62,7 @@ return static function (Router $router): void {
     $router->put('/api/company-evaluations/{id}', [CompanyEvaluationController::class, 'update'], [User::COMPANY_SUPERVISOR]);
     $router->delete('/api/company-evaluations/{id}', [CompanyEvaluationController::class, 'destroy'], [User::COMPANY_SUPERVISOR]);
     $router->post('/api/company-evaluations/{id}/submit', [CompanyEvaluationController::class, 'submit'], [User::COMPANY_SUPERVISOR]);
+    $router->post('/api/company-evaluations/{id}/reopen', [CompanyEvaluationController::class, 'reopen'], [User::ADMIN]);
 
     $router->get('/api/lecturer-evaluations', [LecturerEvaluationController::class, 'index'], [User::ADMIN, User::LECTURER]);
     $router->get('/api/lecturer-evaluations/{id}', [LecturerEvaluationController::class, 'show'], [User::ADMIN, User::LECTURER]);
@@ -69,5 +70,6 @@ return static function (Router $router): void {
     $router->put('/api/lecturer-evaluations/{id}', [LecturerEvaluationController::class, 'update'], [User::LECTURER]);
     $router->delete('/api/lecturer-evaluations/{id}', [LecturerEvaluationController::class, 'destroy'], [User::LECTURER]);
     $router->post('/api/lecturer-evaluations/{id}/submit', [LecturerEvaluationController::class, 'submit'], [User::LECTURER]);
+    $router->post('/api/lecturer-evaluations/{id}/reopen', [LecturerEvaluationController::class, 'reopen'], [User::ADMIN]);
     // ===== M4 END =====
 };

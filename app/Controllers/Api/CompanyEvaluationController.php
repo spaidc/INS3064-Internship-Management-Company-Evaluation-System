@@ -63,6 +63,14 @@ final class CompanyEvaluationController
         );
     }
 
+    public function reopen(Request $request, int $id): Response
+    {
+        return Response::ok(
+            (new EvaluationService())->reopen('company', self::user(), $id),
+            'Đã mở lại phiếu đánh giá doanh nghiệp để chỉnh sửa.'
+        );
+    }
+
     private static function user(): User
     {
         return Auth::user() ?? throw new HttpException(401, 'Vui lòng đăng nhập.');
