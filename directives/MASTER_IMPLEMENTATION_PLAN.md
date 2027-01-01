@@ -281,6 +281,7 @@ If something you need is still not on `main`, use its stub or do that task the n
 - Each reviewer covers one member: **M2 reviews M1, M3 reviews M2, M4 reviews M3, M1 reviews M4.** Review on the same day.
 - An agent reports briefly after each task and commits or pushes only after the member confirms.
 - No member goes more than 2 days without a commit. No member does more than 2 tasks in one day. The rhythm is in section 5.1.
+- Progress is shown on the Jira board (space `IMS`), one card per task. Commits and pull request titles carry the Jira key. The rules are in `AGENTS.md` section 12.
 - Only M2 edits `schema.sql`. Only the owner edits a table's repository. Others ask.
 
 **Automatic tests:** use PHPUnit only where mistakes are easy and hard to see: `JournalCalendar`, the three risk rules, grade calculation, and simultaneous approval. Run the rest by hand from the list in spec 12.2.

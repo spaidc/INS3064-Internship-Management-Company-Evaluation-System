@@ -10,6 +10,7 @@ You work for **one member**. Read this file before every session. The lecturer e
 | `directives/Expanded_Internship_Management_Project_Spec.md` | **What** to build: business rules (BR), requirements (FR), tables, statuses, API, tests |
 | `directives/MASTER_IMPLEMENTATION_PLAN.md` | **Who** builds what and **when**: tasks (section 5), contracts between modules (section 3), decisions (section 9) |
 | `directives/TASK_STATUS.md` | **Progress**: what is done, in progress or blocked |
+| Jira, space `IMS` (link in the group chat) | **Live board** for the group and the lecturer. Rules in section 12 |
 | `directives/SPEC_AUDIT.md` | History only. Do not build from it |
 
 If they disagree: decisions in plan section 9, then the spec, then the rest of the plan. Tell the member about any other conflict you find; do not choose silently.
@@ -34,8 +35,9 @@ The current branch tells you the member. If you are on `main` or any other branc
 1. `git status`. If there is uncommitted work you did not make, ask before touching it.
 2. `git fetch origin`. Then `git merge --ff-only origin/main`: it adds no commit, so you do not need to ask. If it is refused, merge `origin/main` only when you need something from it, and ask first, because that merge is a commit.
 3. Read your member's section in `TASK_STATUS.md` and the matching rows in plan section 5.
-4. Tell the member in a few lines: the next one or two tasks, anything overdue, anything blocked, and **the date of their last commit**.
-5. Take the earliest unfinished task. Start a second one only when the first is finished, confirmed and pushed. Read the BR, FR and tests it names in the spec before writing code.
+4. Bring the member's Jira cards up to date (section 12).
+5. Tell the member in a few lines: the next one or two tasks, anything overdue, anything blocked, and **the date of their last commit**.
+6. Take the earliest unfinished task and move its Jira card to **In Progress**. Start a second one only when the first is finished, confirmed and pushed. Read the BR, FR and tests it names in the spec before writing code.
 
 If a task under **Needs** is not on `main` yet, use its stub and seed data. If that is not possible, mark the task `BLOCKED`, name the blocker, and start the next task that is possible.
 
@@ -65,13 +67,13 @@ If a task under **Needs** is not on `main` yet, use its stub and seed data. If t
 - Ask to push after every work session. Work that is not pushed does not count as progress.
 - Never commit `.env`, passwords, `vendor/`, exported files or logs. This repository is **public**.
 
-Message format: `type(TASK-ID): what changed`
+Message format: `type(TASK-ID): what changed [JIRA-KEY]`. The key is in section 12.
 
 ```text
-feat(M2-07): refuse applications outside the student's program
-fix(M3-07): count the short last week in the journal rate
-test(M4-10): cover the weighted score 85.2
-docs(M1-15): add demo accounts to README
+feat(M2-07): refuse applications outside the student's program [IMS-24]
+fix(M3-07): count the short last week in the journal rate [IMS-41]
+test(M4-10): cover the weighted score 85.2 [IMS-61]
+docs(M1-15): add demo accounts to README [IMS-15]
 ```
 
 Types: `feat`, `fix`, `test`, `docs`, `style`, `refactor`, `chore`.
@@ -92,9 +94,10 @@ Done: 2–4 short points
 Tested: what you really ran, and the result
 Not finished / to check: anything left, or "none"
 Proposed commits:
-  1. feat(M2-07): check eligibility, program, dates and quota — ApplicationService.php
-  2. feat(M2-07): add the submit and register API — ApplicationController.php, routes/api.php, TASK_STATUS.md
+  1. feat(M2-07): check eligibility, program, dates and quota [IMS-24] — ApplicationService.php
+  2. feat(M2-07): add the submit and register API [IMS-24] — ApplicationController.php, routes/api.php, TASK_STATUS.md
 Then: push to m2-tam (and open the PR, if the task is marked PR)
+Jira: IMS-24 to In Review or Done
 
 Do you confirm these commits and the push?
 ```
@@ -128,7 +131,7 @@ Do you confirm these commits and the push?
 - Open a PR **only** for tasks marked **PR** in plan section 5, or for an urgent fix that blocks another member.
 - Open it only after the member confirms (section 5).
 - Before opening: run the program, run the tests, and check that section 9 is true for every task in it. Merge `origin/main` first only if GitHub shows a conflict or you need something from it.
-- Title: `[M2] Applications: approve with row locks (M2-07, M2-08)`. In the description: tasks included, how to test it, screenshots of new screens, and anything not finished.
+- Title: `[M2] Applications: approve with row locks (M2-07, M2-08) [IMS-24, IMS-25]`. In the description: tasks included, how to test it, screenshots of new screens, and anything not finished.
 - Another member reviews it (section 1), on the same day.
 - **Agents never approve or merge a PR.** A person does, with **"Create a merge commit"**. Never squash or rebase: it hides individual commits and causes conflicts on personal branches.
 - After the merge, keep using the same branch. Run `git merge --ff-only origin/main` before new work; right after your own PR is merged, this adds no commit.
@@ -161,7 +164,7 @@ Do you confirm these commits and the push?
 4. SQL is only in `Repositories/`, with prepared statements.
 5. Each business rule gives a clear reason when it refuses.
 6. The acceptance tests for it (spec 12.2) pass. Say which ones you really ran, and never report a test you did not run.
-7. The member confirmed the report, and the work is committed as planned, pushed, and marked in `TASK_STATUS.md`.
+7. The member confirmed the report, and the work is committed as planned, pushed, and marked in `TASK_STATUS.md` and Jira.
 
 ## 10. Code rules that are easy to break
 
@@ -181,6 +184,46 @@ Do you confirm these commits and the push?
 1. Update your member's section in `TASK_STATUS.md`, using the rules at the top of that file. It is part of the task's last commit.
 2. Send the report from section 5 and wait for confirmation.
 3. Only then: commit, push the branch, and open the PR if the task is marked **PR** and is done.
-4. Tell the member: what was committed and pushed, what is next, what is late or blocked, and anything that is still not committed.
+4. Move the Jira card (section 12).
+5. Tell the member: what was committed and pushed, what is next, what is late or blocked, and anything that is still not committed.
 
 Also ask the member before: deleting files, changing a contract, adding a package, or doing anything this file does not allow.
+
+---
+
+## 12. Jira
+
+The course also grades project management, so the board must show what is really happening. Every task has one card in space `IMS`, with its due date, epic and sprint. Sprints follow the gates: G2, G3, G4, G5.
+
+**The key of a task** is a fixed number, so you never need to search for it:
+
+| Tasks | Key | Example |
+| --- | --- | --- |
+| `M1-xx` | `IMS-` xx | M1-06 is `IMS-6` |
+| `M2-xx` | `IMS-` (17 + xx) | M2-08 is `IMS-25` |
+| `M3-xx` | `IMS-` (34 + xx) | M3-07 is `IMS-41` |
+| `M4-xx` | `IMS-` (51 + xx) | M4-10 is `IMS-61` |
+
+**When to move a card**
+
+| Column | When |
+| --- | --- |
+| In Progress | You start the task. One card per member at a time |
+| In Review | The work is pushed and is in an open PR |
+| Done | The PR is merged; or the work is pushed and section 9 is true, for a task that is not in an open PR |
+
+- If a task is blocked, leave the card where it is and add a comment naming the blocker.
+- Move a card when it happens, not all of them at the end of the day. Never move a card for work that is not done.
+- Move only your own member's cards. You do not need to ask before moving them, but mention it in the report.
+- Do not create, delete or rename cards, sprints or columns, and do not change due dates. On the Free plan everyone is an admin, so Jira will not stop you.
+- `TASK_STATUS.md` is still updated as before. If it differs from Jira, tell the member and correct the one that is wrong.
+- Bugs from the test rounds stay GitHub issues, as in plan section 5.6.
+
+**Connecting an agent.** Each member signs in with **their own** Atlassian account, so the history shows who did what:
+
+```text
+Claude Code:  claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp     then /mcp to sign in
+Codex:        codex mcp add atlassian --url https://mcp.atlassian.com/v2/mcp
+```
+
+If Jira is not connected, tell the member which card to move and to which column; they do it by hand. Never say a card was moved if you did not move it. Never write a Jira token in a file of this repository.
