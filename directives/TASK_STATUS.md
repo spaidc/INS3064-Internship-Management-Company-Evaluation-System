@@ -120,9 +120,9 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M4-02 | 3 more wireframes, stubs | Mon 28 Dec | PR | `DONE` | Tue 29 Dec | |
 | M4-03 | Layout, menus, badges, local assets | Tue 29 Dec | | `DONE` | Wed 30 Dec | |
 | M4-04 | api.js, DataTable, FormHelper | Wed 30 Dec | PR | `DONE` | Wed 30 Dec | Api (CSRF + 401 redirect), FormHelper (422 field errors + anti double-click), DataTable (FR-26: q/page/per_page) |
-| M4-05 | Semesters API | Thu 31 Dec | | `TODO` | | |
-| M4-06 | Semester screen, closing check | Fri 1 Jan | PR | `TODO` | | |
-| M4-07 | Company score form | Sat 2 Jan | | `TODO` | | |
+| M4-05 | Semesters API | Thu 31 Dec | | `DONE` | Thu 31 Dec | GET/POST/PUT/DELETE /api/semesters (FR-04, FR-20, BR-11); active-student closing block in M4-06 |
+| M4-06 | Semester screen, closing check | Fri 1 Jan | PR | `DONE` | Thu 31 Dec | /semesters screen + GET /api/semesters/{id}/active-assignments + 409 block on close (gap 4) |
+| M4-07 | Company score form | Sat 2 Jan | | `DONE` | Fri 1 Jan | /api/company-evaluations + /company-evaluations screen (FR-21, FR-23, BR-08, BR-09) |
 | M4-08 | Lecturer score form, reopen | Sun 3 Jan | | `TODO` | | |
 | M4-09 | Dashboard frame for each role | Mon 4 Jan | PR | `TODO` | | |
 | M4-10 | Calculate grades with unit tests | Tue 5 Jan | | `TODO` | | |
