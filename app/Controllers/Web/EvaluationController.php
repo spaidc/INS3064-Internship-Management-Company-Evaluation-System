@@ -19,4 +19,14 @@ final class EvaluationController
             'scripts' => ['/assets/js/modules/company-evaluations.js'],
         ]);
     }
+
+    /** Lecturer score list and modal form (FR-22, FR-23, BR-08, BR-09). */
+    public function lecturer(Request $request): Response
+    {
+        return Response::view('evaluations/lecturer', [
+            'title' => 'Chấm điểm sinh viên',
+            'user' => Auth::user(),
+            'scripts' => ['/assets/js/modules/lecturer-evaluations.js'],
+        ]);
+    }
 }

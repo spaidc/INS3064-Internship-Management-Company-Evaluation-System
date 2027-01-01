@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controllers\Api\CompanyEvaluationController;
+use App\Controllers\Api\LecturerEvaluationController;
 use App\Controllers\Api\PositionController;
 use App\Controllers\Api\QuotaController;
 use App\Controllers\Api\SemesterController;
@@ -61,5 +62,12 @@ return static function (Router $router): void {
     $router->put('/api/company-evaluations/{id}', [CompanyEvaluationController::class, 'update'], [User::COMPANY_SUPERVISOR]);
     $router->delete('/api/company-evaluations/{id}', [CompanyEvaluationController::class, 'destroy'], [User::COMPANY_SUPERVISOR]);
     $router->post('/api/company-evaluations/{id}/submit', [CompanyEvaluationController::class, 'submit'], [User::COMPANY_SUPERVISOR]);
+
+    $router->get('/api/lecturer-evaluations', [LecturerEvaluationController::class, 'index'], [User::ADMIN, User::LECTURER]);
+    $router->get('/api/lecturer-evaluations/{id}', [LecturerEvaluationController::class, 'show'], [User::ADMIN, User::LECTURER]);
+    $router->post('/api/lecturer-evaluations', [LecturerEvaluationController::class, 'store'], [User::LECTURER]);
+    $router->put('/api/lecturer-evaluations/{id}', [LecturerEvaluationController::class, 'update'], [User::LECTURER]);
+    $router->delete('/api/lecturer-evaluations/{id}', [LecturerEvaluationController::class, 'destroy'], [User::LECTURER]);
+    $router->post('/api/lecturer-evaluations/{id}/submit', [LecturerEvaluationController::class, 'submit'], [User::LECTURER]);
     // ===== M4 END =====
 };

@@ -880,7 +880,9 @@ textarea:focus-visible,
 #semester-table .app-table thead th,
 #semester-table .app-table tbody td,
 #company-eval-table .app-table thead th,
-#company-eval-table .app-table tbody td {
+#company-eval-table .app-table tbody td,
+#lecturer-eval-table .app-table thead th,
+#lecturer-eval-table .app-table tbody td {
   padding-left: 12px;
   padding-right: 12px;
 }
@@ -1100,7 +1102,8 @@ textarea:focus-visible,
     justify-content: flex-end;
   }
   #semester-table .app-table tbody td,
-  #company-eval-table .app-table tbody td {
+  #company-eval-table .app-table tbody td,
+  #lecturer-eval-table .app-table tbody td {
     padding-left: 0;
     padding-right: 0;
   }

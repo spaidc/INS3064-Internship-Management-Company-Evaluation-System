@@ -30,5 +30,6 @@ return static function (Router $router): void {
     // ===== M4 START: dashboard, semesters, score forms, grades, reports =====
     $router->get('/semesters', [App\Controllers\Web\SemesterController::class, 'index'], [App\Models\User::ADMIN]);
     $router->get('/company-evaluations', [App\Controllers\Web\EvaluationController::class, 'company'], [App\Models\User::ADMIN, App\Models\User::COMPANY_SUPERVISOR]);
+    $router->get('/lecturer-evaluations', [App\Controllers\Web\EvaluationController::class, 'lecturer'], [App\Models\User::ADMIN, App\Models\User::LECTURER]);
     // ===== M4 END =====
 };
