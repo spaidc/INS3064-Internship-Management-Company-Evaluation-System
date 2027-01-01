@@ -50,7 +50,11 @@ return static function (Router $router): void {
 
 
     // ===== M3 START: milestones, journals, feedback, notifications, compliance =====
-
+    $router->get('/api/notifications', [App\Controllers\Api\NotificationController::class, 'index'], Router::LOGGED_IN);
+    $router->get('/api/notifications/unread-count', [App\Controllers\Api\NotificationController::class, 'unreadCount'], Router::LOGGED_IN);
+    $router->post('/api/notifications/read-all', [App\Controllers\Api\NotificationController::class, 'readAll'], Router::LOGGED_IN);
+    $router->post('/api/notifications/{id}/read', [App\Controllers\Api\NotificationController::class, 'read'], Router::LOGGED_IN);
+    $router->delete('/api/notifications/{id}', [App\Controllers\Api\NotificationController::class, 'destroy'], Router::LOGGED_IN);
     // ===== M3 END =====
 
 

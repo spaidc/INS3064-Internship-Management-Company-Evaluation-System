@@ -93,10 +93,29 @@ try {
     echo "Reset complete for database `{$db['name']}`.\n";
     echo "Executed {$schemaCount} statement(s) from database/schema.sql and {$seedCount} statement(s) from database/seed.sql.\n";
 
-    $tables = ['academic_programs', 'companies', 'users', 'student_profiles', 'semesters'];
+    $tables = [
+        'academic_programs',
+        'companies',
+        'users',
+        'student_profiles',
+        'semesters',
+        'internship_positions',
+        'position_programs',
+        'company_semester_quotas',
+        'company_proposals',
+        'internship_applications',
+        'internship_assignments',
+        'internship_milestones',
+        'weekly_journals',
+        'journal_feedback',
+        'company_evaluations',
+        'lecturer_evaluations',
+        'final_grades',
+        'notifications',
+    ];
     foreach ($tables as $table) {
         $count = (int) $pdo->query("SELECT COUNT(*) FROM `{$table}`")->fetchColumn();
-        echo sprintf("  %-20s %d\n", $table . ':', $count);
+        echo sprintf("  %-26s %d\n", $table . ':', $count);
     }
     echo "Demo password for all seeded accounts: Demo@1234\n";
     exit(0);
