@@ -19,6 +19,13 @@ return static function (Router $router): void {
     $router->post('/api/auth/logout', [App\Controllers\Api\AuthController::class, 'logout'], Router::OWN_ACCOUNT);
     $router->post('/api/auth/change-password', [App\Controllers\Api\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
 
+    $router->get('/api/users', [App\Controllers\Api\UserController::class, 'index'], [User::ADMIN]);
+    $router->get('/api/users/{id}', [App\Controllers\Api\UserController::class, 'show'], [User::ADMIN]);
+    $router->post('/api/users', [App\Controllers\Api\UserController::class, 'store'], [User::ADMIN]);
+    $router->put('/api/users/{id}', [App\Controllers\Api\UserController::class, 'update'], [User::ADMIN]);
+    $router->delete('/api/users/{id}', [App\Controllers\Api\UserController::class, 'destroy'], [User::ADMIN]);
+    $router->post('/api/users/{id}/reset-password', [App\Controllers\Api\UserController::class, 'resetPassword'], [User::ADMIN]);
+
     $router->get('/api/programs', [App\Controllers\Api\ProgramController::class, 'index'], Router::LOGGED_IN);
     $router->get('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'show'], Router::LOGGED_IN);
     $router->post('/api/programs', [App\Controllers\Api\ProgramController::class, 'store'], [User::ADMIN]);
