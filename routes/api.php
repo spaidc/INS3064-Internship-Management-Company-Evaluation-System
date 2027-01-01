@@ -50,6 +50,15 @@ return static function (Router $router): void {
 
 
     // ===== M3 START: milestones, journals, feedback, notifications, compliance =====
+    $router->get('/api/journals', [App\Controllers\Api\JournalController::class, 'index'], Router::LOGGED_IN);
+    $router->get('/api/journals/assignments', [App\Controllers\Api\JournalController::class, 'assignments'], Router::LOGGED_IN);
+    $router->get('/api/journals/timeline/{assignmentId}', [App\Controllers\Api\JournalController::class, 'timeline'], Router::LOGGED_IN);
+    $router->get('/api/journals/{id}', [App\Controllers\Api\JournalController::class, 'show'], Router::LOGGED_IN);
+    $router->post('/api/journals', [App\Controllers\Api\JournalController::class, 'store'], [User::STUDENT]);
+    $router->put('/api/journals/{id}', [App\Controllers\Api\JournalController::class, 'update'], [User::STUDENT]);
+    $router->delete('/api/journals/{id}', [App\Controllers\Api\JournalController::class, 'destroy'], [User::STUDENT]);
+    $router->post('/api/journals/{id}/submit', [App\Controllers\Api\JournalController::class, 'submit'], [User::STUDENT]);
+
     $router->get('/api/notifications', [App\Controllers\Api\NotificationController::class, 'index'], Router::LOGGED_IN);
     $router->get('/api/notifications/unread-count', [App\Controllers\Api\NotificationController::class, 'unreadCount'], Router::LOGGED_IN);
     $router->post('/api/notifications/read-all', [App\Controllers\Api\NotificationController::class, 'readAll'], Router::LOGGED_IN);
