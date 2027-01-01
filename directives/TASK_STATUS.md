@@ -72,7 +72,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M2-02 | CHECK, UNIQUE, indexes, stubs | Mon 28 Dec | PR | `DONE` | Sun 27 Dec | |
 | M2-03 | Constraint and lock tests | Tue 29 Dec | | `DONE` | Mon 28 Dec | For M1-10: lock the quota before inserting the position |
 | M2-04 | Positions API | Wed 30 Dec | | `DONE` | Wed 30 Dec | Lists return `items`, `page`, `per_page`, `total`; roles are enforced from M1-04 on |
-| M2-05 | Position screens | Thu 31 Dec | | `DOING` | | Search + detail screens done and tested (`/positions`, `/positions/{id}`) on the `DataTable`/`FormHelper` from M4-04. Create/edit (admin management) form waits for the company (M1-08), semester (M4-05) and program (M1-05) list APIs |
+| M2-05 | Position screens | Thu 31 Dec | | `DONE` | Fri 1 Jan | One day late: the form needed the company, semester and program APIs. `/positions` (search; Admin adds, edits and deletes) and `/positions/{id}` |
 | M2-06 | Company quotas, findForUser | Fri 1 Jan | PR | `DONE` | Wed 30 Dec | API at `/api/quotas/{companyId}/{semesterId}`; the quota panel waits for the company page (M1-08) |
 | M2-07 | Submit and register: all checks | Sat 2 Jan | | `DONE` | Wed 30 Dec | `ApplicationService` submit/register/`createApproved` + API `POST/GET /api/applications`; checks BR-01, 02, 04, 13, 14, 24 and quota (FR-08); FOR UPDATE in lock order 5.4. Approve/reject stay in M2-08 |
 | M2-08 | Withdraw, approve and reject with locks | Sun 3 Jan | | `TODO` | | |

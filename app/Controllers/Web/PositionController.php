@@ -22,12 +22,15 @@ final class PositionController
     public function index(Request $request): Response
     {
         $user = Auth::user();
+        $isAdmin = $user !== null && $user->role === User::ADMIN;
 
         return Response::view('positions/index', [
             'title' => 'Vị trí thực tập',
             'user' => $user,
-            'isAdmin' => $user !== null && $user->role === User::ADMIN,
-            'scripts' => ['/assets/js/modules/positions.js'],
+            'isAdmin' => $isAdmin,
+            'scripts' => $isAdmin
+                ? ['/assets/js/modules/position-form.js', '/assets/js/modules/positions.js']
+                : ['/assets/js/modules/positions.js'],
         ], 'layouts/main');
     }
 

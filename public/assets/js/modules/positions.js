@@ -3,7 +3,8 @@
  *
  * - List/search screen (#positions-table): the shared DataTable reads
  *   GET /api/positions with the search box and the status/work mode/available
- *   filters. The API decides what each role may see.
+ *   filters. The API decides what each role may see. For an admin,
+ *   position-form.js adds the buttons and forms to add, edit and delete.
  * - Detail screen (#position-detail): loads GET /api/positions/{id} and fills
  *   the card without a page reload.
  *
@@ -108,6 +109,11 @@
       { key: 'status', label: 'Trạng thái', format: 'status' },
     ];
 
+    var manager = isAdmin && global.PositionManager ? global.PositionManager : null;
+    if (manager) {
+      columns.push({ label: 'Thao tác', align: 'right', render: manager.actions });
+    }
+
     var filterDefs = [];
     if (isAdmin) {
       filterDefs.push({
@@ -138,7 +144,7 @@
       checkedValue: '1',
     });
 
-    return new global.DataTable(container, {
+    var table = new global.DataTable(container, {
       endpoint: endpoint,
       columns: columns,
       filterDefs: filterDefs,
@@ -150,6 +156,10 @@
         ? 'Chưa có vị trí thực tập nào khớp bộ lọc.'
         : 'Hiện chưa có vị trí thực tập nào đang mở.',
     });
+    if (manager) {
+      manager.init(endpoint, table);
+    }
+    return table;
   }
 
   // ---- Detail screen -------------------------------------------------------
