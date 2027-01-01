@@ -25,6 +25,8 @@ return static function (Router $router): void {
 
 
     // ===== M3 START: my internship, journals, at-risk list, notifications =====
+    $router->get('/journals', [App\Controllers\Web\JournalController::class, 'index'], Router::LOGGED_IN);
+    $router->get('/journals/{id}', [App\Controllers\Web\JournalController::class, 'show'], Router::LOGGED_IN);
     $router->get('/notifications', [App\Controllers\Web\NotificationController::class, 'index'], Router::LOGGED_IN);
     // ===== M3 END =====
 

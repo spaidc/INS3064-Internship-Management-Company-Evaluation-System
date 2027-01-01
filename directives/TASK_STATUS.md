@@ -98,7 +98,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M3-04 | JournalCalendar with unit tests | Wed 30 Dec | | `DONE` | Tue 29 Dec | `JournalCalendar` + 15 unit tests |
 | M3-05 | Event dispatcher, notifications, bell | Thu 31 Dec | | `DONE` | Thu 31 Dec | Dispatcher, listener, API, inbox & bell JS |
 | M3-06 | Seed part 2: all demo cases | Fri 1 Jan | PR | `DONE` | Fri 1 Jan | Full Spec 12.1 seed data + reset-demo summary |
-| M3-07 | Journals: timeline, draft, submit | Sat 2 Jan | | `TODO` | | |
+| M3-07 | Journals: timeline, draft, submit | Sat 2 Jan | | `DONE` | Fri 1 Jan | `JournalStats` real, `JournalService`/`Repository`/API, timeline & editor UI (`/journals`) |
 | M3-08 | Lecturer review and feedback history | Sun 3 Jan | | `TODO` | | |
 | M3-09 | Objectives and milestones | Mon 4 Jan | PR | `TODO` | | |
 | M3-10 | Risk rules, ComplianceService | Tue 5 Jan | | `TODO` | | |
