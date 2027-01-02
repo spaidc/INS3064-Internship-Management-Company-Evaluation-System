@@ -14,6 +14,7 @@ return static function (Router $router): void {
     $router->get('/login', [App\Controllers\Web\AuthController::class, 'login'], Router::PUBLIC);
     $router->get('/change-password', [App\Controllers\Web\AuthController::class, 'changePassword'], Router::OWN_ACCOUNT);
     $router->get('/users', [App\Controllers\Web\UserController::class, 'index'], [App\Models\User::ADMIN]);
+    $router->get('/students', [App\Controllers\Web\StudentController::class, 'index'], [App\Models\User::ADMIN]);
     $router->get('/programs', [App\Controllers\Web\ProgramController::class, 'index'], [App\Models\User::ADMIN]);
     $router->get('/companies', [App\Controllers\Web\CompanyController::class, 'index'], [App\Models\User::ADMIN]);
     $router->get('/companies/{id}', [App\Controllers\Web\CompanyController::class, 'show'], [App\Models\User::ADMIN]);

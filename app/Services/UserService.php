@@ -18,7 +18,7 @@ use PDOException;
 final class UserService
 {
     private const ROLES = [User::ADMIN, User::STUDENT, User::LECTURER, User::COMPANY_SUPERVISOR];
-    private const STATUSES = ['ACTIVE', 'LOCKED'];
+    public const STATUSES = ['ACTIVE', 'LOCKED'];
     private const PER_PAGE = 20;
     private const MAX_PER_PAGE = 100;
 
@@ -155,6 +155,21 @@ final class UserService
     }
 
     /**
+     * The fields that every account has, also a student's.
+     *
+     * @return array<string, ?string>
+     */
+    public static function personalFields(Validator $v): array
+    {
+        return [
+            'full_name' => $v->text('full_name', 150),
+            'email' => $v->email('email'),
+            'phone' => $v->text('phone', 30, required: false),
+            'account_status' => $v->oneOf('account_status', self::STATUSES),
+        ];
+    }
+
+    /**
      * Checks the fields only. The caller adds its own errors and then calls finish().
      *
      * @return array<string, mixed>
@@ -164,11 +179,7 @@ final class UserService
         $data = [
             'role' => $v->oneOf('role', self::ROLES),
             'company_id' => $v->id('company_id', required: false),
-            'full_name' => $v->text('full_name', 150),
-            'email' => $v->email('email'),
-            'phone' => $v->text('phone', 30, required: false),
-            'account_status' => $v->oneOf('account_status', self::STATUSES),
-        ];
+        ] + self::personalFields($v);
         // BR-20: a company for the supervisor, and for nobody else.
         if ($data['role'] === User::COMPANY_SUPERVISOR && $data['company_id'] === null) {
             $v->error('company_id', 'Hãy chọn công ty của người hướng dẫn.');
@@ -213,7 +224,7 @@ final class UserService
         }
     }
 
-    private static function temporaryPassword(): string
+    public static function temporaryPassword(): string
     {
         $password = '';
         for ($i = 0; $i < self::PASSWORD_LENGTH; $i++) {
@@ -230,15 +241,18 @@ final class UserService
      * @param callable(): T $save
      * @return T
      */
-    private static function refuseDuplicate(callable $save): mixed
-    {
+    public static function refuseDuplicate(
+        callable $save,
+        string $field = 'email',
+        string $message = 'Email đã được dùng cho tài khoản khác.',
+    ): mixed {
         try {
             return $save();
         } catch (PDOException $e) {
             if (!Database::isDuplicate($e)) {
                 throw $e;
             }
-            throw new HttpException(409, 'Email đã được dùng cho tài khoản khác.', ['email' => 'DUPLICATE'], $e);
+            throw new HttpException(409, $message, [$field => 'DUPLICATE'], $e);
         }
     }
 

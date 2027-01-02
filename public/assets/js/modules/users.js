@@ -1,6 +1,6 @@
 /**
- * Accounts (FR-27, BR-20). Built like programs.js, with two more modals: one resets a password,
- * and one shows the temporary password, which the server sends only once.
+ * Accounts (FR-27, BR-20). Built like programs.js, with one more modal that resets a password.
+ * temporary-password.js shows the new password, which the server sends only once.
  */
 (function () {
   'use strict';
@@ -22,8 +22,6 @@
   const deleteModal = new bootstrap.Modal(byId('user-delete-modal'));
   const resetForm = byId('user-reset-form');
   const resetModal = new bootstrap.Modal(byId('user-reset-modal'));
-  const passwordModal = new bootstrap.Modal(byId('password-modal'));
-  const passwordInput = byId('temporary-password');
 
   /** The account in the open modal; null while adding a new one. */
   let current = null;
@@ -182,31 +180,9 @@
     table.load(page);
   }
 
-  function showPassword(user, password) {
-    byId('password-modal').querySelector('[data-user-name]').textContent = user.full_name + ' (' + user.email + ')';
-    passwordInput.value = password;
-    byId('password-copy').textContent = 'Sao chép';
-    passwordModal.show();
-  }
-
   byId('user-add').addEventListener('click', () => openForm(null));
   byId('user-modal').addEventListener('shown.bs.modal', () => form.elements.full_name.focus());
   form.elements.role.addEventListener('change', showCompanyField);
-
-  byId('password-modal').addEventListener('shown.bs.modal', () => passwordInput.select());
-  byId('password-modal').addEventListener('hidden.bs.modal', () => {
-    passwordInput.value = '';
-  });
-  byId('password-copy').addEventListener('click', async () => {
-    passwordInput.select();
-    try {
-      await navigator.clipboard.writeText(passwordInput.value);
-      byId('password-copy').textContent = 'Đã sao chép';
-    } catch (error) {
-      // Without HTTPS the browser may refuse; the text is selected, so Ctrl+C works.
-      byId('password-copy').textContent = 'Nhấn Ctrl+C';
-    }
-  });
 
   FormHelper.bind(form, {
     validate: (values) => {
@@ -243,7 +219,7 @@
     onSuccess: (res) => {
       finish(formModal, res.message, table.page);
       if (res.data.temporary_password) {
-        showPassword(res.data, res.data.temporary_password);
+        TemporaryPassword.show(res.data, res.data.temporary_password);
       }
     },
     onError: (res) => {
@@ -269,7 +245,7 @@
     silentSuccess: true,
     onSuccess: (res) => {
       finish(resetModal, res.message, table.page);
-      showPassword(current, res.data.temporary_password);
+      TemporaryPassword.show(current, res.data.temporary_password);
     },
     onError: (res) => FormHelper.showErrors(resetForm, {}, res.message),
   });

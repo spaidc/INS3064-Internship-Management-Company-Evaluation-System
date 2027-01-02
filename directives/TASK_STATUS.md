@@ -50,7 +50,7 @@ git show origin/m2-tam:directives/TASK_STATUS.md
 | M1-04 | Login, change password, permission check | Wed 30 Dec | PR | `DONE` | Wed 30 Dec | Tests set the user with `Auth::actAs()`; `/` is a simple page until M4-09 |
 | M1-05 | Program CRUD (the example) | Thu 31 Dec | PR | `DONE` | Thu 31 Dec | Copy it for your lists: `Program*` classes, `master/programs.php`, `modules/programs.js`. New repositories can use `Database::query()` |
 | M1-06 | User accounts | Fri 1 Jan | | `DONE` | Fri 1 Jan | Lists for a form: `GET /api/users?role=LECTURER&status=ACTIVE`, or `role=COMPANY_SUPERVISOR&company_id=1`. Admin only. Student accounts come with M1-07 |
-| M1-07 | Student profiles | Sat 2 Jan | | `TODO` | | |
+| M1-07 | Student profiles | Sat 2 Jan | | `DONE` | Sat 2 Jan | `/students` and `/api/students` (Admin only): account and profile together. List for a form: `GET /api/students?internship_eligible=1&status=ACTIVE&program_id=1` |
 | M1-08 | Companies | Sun 3 Jan | | `DONE` | Thu 31 Dec | Done early, with its own PR, because M2-05 needs `GET /api/companies`. `/companies/{id}` is the page for M2's quota panel |
 | M1-09 | Proposals: send, withdraw, reject, request info | Mon 4 Jan | PR | `TODO` | | |
 | M1-10 | Approve a proposal in one transaction | Tue 5 Jan | | `TODO` | | |

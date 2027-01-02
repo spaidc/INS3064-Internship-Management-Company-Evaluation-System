@@ -16,7 +16,7 @@ final class UserController
         return Response::view('master/users', [
             'title' => 'Tài khoản',
             'ownId' => Auth::user()->id,
-            'scripts' => ['/assets/js/modules/users.js'],
+            'scripts' => ['/assets/js/modules/temporary-password.js', '/assets/js/modules/users.js'],
         ]);
     }
 }

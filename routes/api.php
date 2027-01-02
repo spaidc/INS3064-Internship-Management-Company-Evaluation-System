@@ -26,6 +26,12 @@ return static function (Router $router): void {
     $router->delete('/api/users/{id}', [App\Controllers\Api\UserController::class, 'destroy'], [User::ADMIN]);
     $router->post('/api/users/{id}/reset-password', [App\Controllers\Api\UserController::class, 'resetPassword'], [User::ADMIN]);
 
+    $router->get('/api/students', [App\Controllers\Api\StudentController::class, 'index'], [User::ADMIN]);
+    $router->get('/api/students/{id}', [App\Controllers\Api\StudentController::class, 'show'], [User::ADMIN]);
+    $router->post('/api/students', [App\Controllers\Api\StudentController::class, 'store'], [User::ADMIN]);
+    $router->put('/api/students/{id}', [App\Controllers\Api\StudentController::class, 'update'], [User::ADMIN]);
+    $router->delete('/api/students/{id}', [App\Controllers\Api\StudentController::class, 'destroy'], [User::ADMIN]);
+
     $router->get('/api/programs', [App\Controllers\Api\ProgramController::class, 'index'], Router::LOGGED_IN);
     $router->get('/api/programs/{id}', [App\Controllers\Api\ProgramController::class, 'show'], Router::LOGGED_IN);
     $router->post('/api/programs', [App\Controllers\Api\ProgramController::class, 'store'], [User::ADMIN]);
