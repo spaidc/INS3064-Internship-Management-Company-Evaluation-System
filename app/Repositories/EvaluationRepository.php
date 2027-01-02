@@ -184,6 +184,48 @@ final class EvaluationRepository
         $this->run("DELETE FROM $table WHERE evaluation_id = ?", [$evaluationId]);
     }
 
+    public function reopen(string $side, int $evaluationId, string $updatedAt): void
+    {
+        $table = self::table($side);
+        $this->run(
+            "UPDATE $table SET status = 'DRAFT', submitted_at = NULL, updated_at = ? WHERE evaluation_id = ?",
+            [$updatedAt, $evaluationId]
+        );
+    }
+
+    public function deleteDraftForAssignment(string $side, int $assignmentId): int
+    {
+        $table = self::table($side);
+        $stmt = $this->run(
+            "DELETE FROM $table WHERE assignment_id = ? AND status = 'DRAFT'",
+            [$assignmentId]
+        );
+
+        return $stmt->rowCount();
+    }
+
+    /** @return array{final_grade_id: int, published_at: ?string}|null */
+    public function lockFinalGrade(int $assignmentId): ?array
+    {
+        $row = $this->run(
+            'SELECT final_grade_id, published_at FROM final_grades WHERE assignment_id = ? FOR UPDATE',
+            [$assignmentId]
+        )->fetch();
+        if ($row === false) {
+            return null;
+        }
+
+        return [
+            'final_grade_id' => (int) $row['final_grade_id'],
+            'published_at' => $row['published_at'],
+        ];
+    }
+
+    public function deleteFinalGrade(int $finalGradeId): void
+    {
+        $this->run('DELETE FROM final_grades WHERE final_grade_id = ?', [$finalGradeId]);
+    }
+
     private static function table(string $side): string
     {
         return self::TABLES[$side] ?? throw new InvalidArgumentException("Invalid evaluation side: $side");

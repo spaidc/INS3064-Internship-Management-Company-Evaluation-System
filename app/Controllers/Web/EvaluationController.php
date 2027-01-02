@@ -10,6 +10,16 @@ use App\Core\Response;
 
 final class EvaluationController
 {
+    /** Admin evaluation overview and reopen screen (FR-21, FR-22, BR-09). */
+    public function index(Request $request): Response
+    {
+        return Response::view('evaluations/index', [
+            'title' => 'Phiếu đánh giá',
+            'user' => Auth::user(),
+            'scripts' => ['/assets/js/modules/admin-evaluations.js'],
+        ]);
+    }
+
     /** Company supervisor score list and modal form (FR-21, FR-23, BR-08, BR-09). */
     public function company(Request $request): Response
     {

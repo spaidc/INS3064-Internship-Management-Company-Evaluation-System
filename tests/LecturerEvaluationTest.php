@@ -13,6 +13,7 @@ use App\Core\Request;
 use App\Core\Response;
 use App\Core\Router;
 use App\Models\User;
+use App\Services\EvaluationService;
 
 /** Lecturer evaluations API & web route on the real schema (FR-22, FR-23, BR-08, BR-09, BR-12). */
 final class LecturerEvaluationTest extends SchemaTestCase
@@ -172,6 +173,116 @@ final class LecturerEvaluationTest extends SchemaTestCase
 
         Auth::actAs(null);
         self::assertSame(302, (new App($webRouter))->handle(new Request('GET', '/lecturer-evaluations'))->status);
+    }
+
+    public function testAdminReopenSubmittedDeletesUnpublishedFinalGradeAndBlocksPublished(): void
+    {
+        // Lecturer creates & submits evaluation on assignment 1.
+        self::actAs(User::LECTURER, 4);
+        $draft = $this->send('POST', '/api/lecturer-evaluations', ['assignment_id' => 1, 'score' => '88']);
+        $evalId = $draft->payload['data']['evaluation_id'];
+
+        // Non-Admin cannot reopen; Admin cannot reopen a DRAFT.
+        self::assertSame(403, $this->send('POST', "/api/lecturer-evaluations/$evalId/reopen")->status);
+        self::actAs(User::ADMIN, 1);
+        $notSubmitted = $this->send('POST', "/api/lecturer-evaluations/$evalId/reopen");
+        self::assertSame(409, $notSubmitted->status);
+        self::assertSame('NOT_SUBMITTED', $notSubmitted->payload['errors']->status);
+
+        // Submit evaluation.
+        self::actAs(User::LECTURER, 4);
+        self::assertSame(200, $this->send('POST', "/api/lecturer-evaluations/$evalId/submit", [])->status);
+
+        // Insert unpublished final_grades row.
+        self::insert('final_grades', [
+            'final_grade_id' => 1,
+            'assignment_id' => 1,
+            'company_score' => 80.00,
+            'lecturer_score' => 88.00,
+            'company_weight' => 50.00,
+            'lecturer_weight' => 50.00,
+            'passing_score' => 50.00,
+            'journal_rate' => 100.00,
+            'min_journal_rate' => 80.00,
+            'calculated_score' => 84.00,
+            'pass_status' => 'PASSED',
+            'calculated_at' => '2027-04-22 14:30:00',
+            'published_at' => null,
+        ]);
+
+        // Admin reopen deletes unpublished final_grades and reverts to DRAFT.
+        self::actAs(User::ADMIN, 1);
+        $reopened = $this->send('POST', "/api/lecturer-evaluations/$evalId/reopen");
+        self::assertSame(200, $reopened->status, $reopened->body);
+        self::assertSame('DRAFT', $reopened->payload['data']['evaluation_status']);
+        self::assertNull($reopened->payload['data']['submitted_at']);
+        self::assertSame(0, (int) self::$db->query('SELECT COUNT(*) FROM final_grades WHERE assignment_id = 1')->fetchColumn());
+
+        // Lecturer re-submits; now final_grades is published, so Admin reopen must fail with 409 PUBLISHED.
+        self::actAs(User::LECTURER, 4);
+        self::assertSame(200, $this->send('POST', "/api/lecturer-evaluations/$evalId/submit", ['score' => '91'])->status);
+        self::insert('final_grades', [
+            'final_grade_id' => 2,
+            'assignment_id' => 1,
+            'company_score' => 80.00,
+            'lecturer_score' => 91.00,
+            'company_weight' => 50.00,
+            'lecturer_weight' => 50.00,
+            'passing_score' => 50.00,
+            'journal_rate' => 100.00,
+            'min_journal_rate' => 80.00,
+            'calculated_score' => 85.50,
+            'pass_status' => 'PASSED',
+            'calculated_at' => '2027-04-22 14:30:00',
+            'published_at' => '2027-04-22 15:00:00',
+        ]);
+
+        self::actAs(User::ADMIN, 1);
+        $blocked = $this->send('POST', "/api/lecturer-evaluations/$evalId/reopen");
+        self::assertSame(409, $blocked->status);
+        self::assertSame('PUBLISHED', $blocked->payload['errors']->final_grade);
+        self::assertSame(1, (int) self::$db->query('SELECT COUNT(*) FROM final_grades WHERE assignment_id = 1')->fetchColumn());
+    }
+
+    public function testEvaluatorChangedRemovesDraftAndPreservesSubmitted(): void
+    {
+        $service = new EvaluationService();
+
+        // Draft on lecturer side is deleted when evaluator changes.
+        self::actAs(User::LECTURER, 4);
+        $lecDraft = $this->send('POST', '/api/lecturer-evaluations', ['assignment_id' => 1, 'score' => '75']);
+        $lecId = $lecDraft->payload['data']['evaluation_id'];
+        $service->evaluatorChanged(1, 'lecturer');
+        self::assertSame(404, $this->send('GET', "/api/lecturer-evaluations/$lecId")->status);
+
+        // Submitted on company side is preserved when evaluator changes.
+        self::actAs(User::COMPANY_SUPERVISOR, 5, 1);
+        $cmpDraft = $this->send('POST', '/api/company-evaluations', ['assignment_id' => 1, 'score' => '86']);
+        $cmpId = $cmpDraft->payload['data']['evaluation_id'];
+        self::assertSame(200, $this->send('POST', "/api/company-evaluations/$cmpId/submit", [])->status);
+        $service->evaluatorChanged(1, 'company');
+        $after = $this->send('GET', "/api/company-evaluations/$cmpId");
+        self::assertSame(200, $after->status);
+        self::assertSame('SUBMITTED', $after->payload['data']['evaluation_status']);
+    }
+
+    public function testAdminEvaluationsWebRoute(): void
+    {
+        $webRouter = new Router();
+        (require dirname(__DIR__) . '/routes/web.php')($webRouter);
+
+        self::actAs(User::ADMIN, 1);
+        $page = (new App($webRouter))->handle(new Request('GET', '/evaluations'));
+        self::assertSame(200, $page->status);
+        self::assertStringContainsString('admin-evaluations.js', $page->body);
+
+        foreach ([User::LECTURER, User::COMPANY_SUPERVISOR, User::STUDENT] as $role) {
+            self::actAs($role, 4, $role === User::COMPANY_SUPERVISOR ? 1 : null);
+            self::assertSame(403, (new App($webRouter))->handle(new Request('GET', '/evaluations'))->status);
+        }
+
+        Auth::actAs(null);
+        self::assertSame(302, (new App($webRouter))->handle(new Request('GET', '/evaluations'))->status);
     }
 
     private static function actAs(string $role, int $id = 1, ?int $companyId = null): void
